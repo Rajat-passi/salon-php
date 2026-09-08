@@ -1,0 +1,18 @@
+Billing & Payments -> Payments fix
+
+Updated:
+1. api/get_payments.php
+   - Keeps normal payments from the payments table.
+   - Also loads prepaid membership DEBIT transactions linked to invoices.
+   - Membership-funded jobs now appear as real payment entries in the Payments tab.
+   - A fully membership-paid invoice (payment_status = PAID) is therefore visible in Payments.
+   - Membership payment is labeled MEMBERSHIP and shows the membership name/wallet as reference.
+   - No duplicate row is inserted into the payments table; the membership debit remains auditable in membership_transactions.
+
+2. js/crm-api-pages.js
+   - Payments tab renders MEMBERSHIP as a distinct payment method badge.
+   - Shows the membership name in the Reference column when available.
+
+InfinityFree deployment:
+Upload the contents of this ZIP to the same project root and replace existing files when prompted.
+No manual database migration is required for this fix because the membership transaction table is self-created by the existing membership helper.

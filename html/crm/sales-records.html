@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zxx" class="js">
+
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="author" content="Softnio">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
+    <!-- Fav Icon  -->
+    <link rel="shortcut icon" href="./images/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Page Title  -->
+    <title>Sales-Records | MIRI Admin Template</title>
+    <!-- StyleSheets  -->
+    <link rel="stylesheet" href="./assets/css/dashlite.css?ver=3.2.3">
+    <link id="skin-default" rel="stylesheet" href="./assets/css/theme.css?ver=3.2.3">
+    <link rel="stylesheet" href="./assets/css/mobile-responsive.css">
+
+<style>
+.sr-page .container-fluid{padding-top:18px}.sr-hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}.sr-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#6576ff;margin-bottom:6px}.sr-hero h2{margin-bottom:4px;font-size:28px}.sr-hero p{margin:0;color:#8091ad;font-size:14px}.sr-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sr-updated{font-size:12px;color:#8a99b0}.sr-stats{margin-bottom:22px}.sr-stat-card{border:1px solid #e3e8f0;border-radius:10px;box-shadow:0 2px 8px rgba(31,45,61,.03)}.sr-stat-card .card-inner{display:flex;gap:14px;align-items:center;padding:20px}.sr-stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}.sr-blue{background:#eef1ff;color:#6576ff}.sr-green{background:#e8faf3;color:#20b486}.sr-purple{background:#f1edff;color:#8b6cff}.sr-orange{background:#fff3e6;color:#e59a32}.sr-stat-label{font-size:12px;color:#8091ad;font-weight:600}.sr-stat-value{font-size:21px;font-weight:800;color:#34405c;margin-top:1px}.sr-stat-note{font-size:11px;color:#a0adbf;margin-top:1px}.sr-main-card{overflow:hidden;border-radius:10px}.sr-filter-panel{border-bottom:1px solid #e5eaf1;background:#fbfcfe}.sr-filter-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.sr-filter-title h4{margin:0;font-size:17px}.sr-filter-title p{margin:3px 0 0;color:#8a99b0;font-size:12px}.sr-live{font-size:11px;font-weight:700;color:#20a777;background:#eafaf4;padding:6px 10px;border-radius:20px}.sr-live span{width:7px;height:7px;background:#20b486;display:inline-block;border-radius:50%;margin-right:5px}.sr-search-wrap{position:relative}.sr-search-wrap i{position:absolute;left:13px;top:12px;color:#9aa8ba;z-index:2}.sr-search-wrap input{padding-left:36px}.sr-table-scroll{overflow-x:auto}.sr-table{min-width:1180px}.sr-table-head{min-width:1180px;display:grid;grid-template-columns:2.2fr 1.1fr 1.3fr 1.1fr 1.1fr 1.3fr 1.1fr 1.2fr .9fr .8fr;align-items:center;min-height:48px;padding:0 14px;background:#f8f9fc;border-bottom:1px solid #e5eaf1;color:#6c7b95;font-size:11px;text-transform:uppercase;letter-spacing:.35px;font-weight:800}.sr-table .sr-row{display:grid;grid-template-columns:2.2fr 1.1fr 1.3fr 1.1fr 1.1fr 1.3fr 1.1fr 1.2fr .9fr .8fr;align-items:center;min-height:76px;border-bottom:1px solid #edf0f5}.sr-table .nk-tb-head{min-height:48px;background:#f8f9fc;color:#6c7b95;font-size:11px;text-transform:uppercase;letter-spacing:.35px;font-weight:800}.sr-table .nk-tb-col{padding:12px 14px}.sr-customer{display:flex;align-items:center;gap:11px}.sr-avatar{width:38px;height:38px;border-radius:50%;background:#eef1ff;color:#6576ff;display:flex;align-items:center;justify-content:center;font-weight:800}.sr-name{color:#3d4c6b;font-weight:800}.sr-name:hover{text-decoration:underline;color:#6576ff}.sr-type{font-size:10px;color:#94a2b5;margin-top:2px}.sr-total-value{font-weight:800;color:#34405c}.sr-payment{font-size:12px;color:#63738c}.sr-invoice{font-family:monospace;font-size:12px;color:#6576ff}.sr-badge{font-size:10px;padding:5px 8px;border-radius:20px}.sr-paid{background:#e8faf3;color:#20a777}.sr-partial{background:#fff6df;color:#b17b16}.sr-unpaid{background:#f0f2f6;color:#75839a}.sr-cancelled{background:#fff0f0;color:#d95353}.sr-view{font-size:11px;padding:5px 9px}.sr-loading,.sr-empty{min-height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#8b99ad}.sr-empty-icon{width:56px;height:56px;border-radius:50%;background:#f0f3f8;display:flex;align-items:center;justify-content:center;color:#8493aa;font-size:20px}.sr-empty h5{margin:4px 0 0;color:#4b5b77}.sr-empty p{margin:0;font-size:12px}.sr-error{background:#fff0f0;color:#d95353}.sr-pagination-bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.sr-pagination-info{font-size:12px;color:#8a99b0}.sr-pagination-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sr-page-size{width:86px}.sr-pagination .btn{border-radius:6px}.sr-pagination{display:flex;gap:6px;align-items:center}.sr-pagination .btn{min-width:34px}.sr-dots{color:#9aa7b8}.sr-note{display:flex;gap:9px;align-items:flex-start;margin-top:13px;color:#8a99b0;font-size:11px}.sr-note i{color:#6576ff;margin-top:2px}.sr-main-card .form-label{font-size:11px;font-weight:700;color:#71819b;margin-bottom:6px}
+@media(max-width:767px){.sr-hero{align-items:flex-start;flex-direction:column}.sr-hero-actions{width:100%}.sr-hero-actions .btn{flex:1}.sr-filter-title{align-items:flex-start;gap:10px}.sr-pagination-bar{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+
+<body class="nk-body bg-lighter npc-general has-sidebar ">
+    <script>
+        // Restore the saved theme as early as possible to prevent a light-mode flash during navigation.
+        (function () {
+            try {
+                if (localStorage.getItem('nio-dark-mode') === '1') {
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <div class="nk-app-root">
+        <!-- main @s -->
+        <div class="nk-main ">
+            <!-- sidebar @s -->
+            <div class="nk-sidebar nk-sidebar-fixed is-dark " data-content="sidebarMenu">
+                <div class="nk-sidebar-element nk-sidebar-head">
+                    <div class="nk-menu-trigger">
+                        <a href="#" class="nk-nav-toggle nk-quick-nav-icon d-xl-none" data-target="sidebarMenu"><em class="icon ni ni-arrow-left"></em></a>
+                        <a href="#" class="nk-nav-compact nk-quick-nav-icon d-none d-xl-inline-flex" data-target="sidebarMenu"><em class="icon ni ni-menu"></em></a>
+                    </div>
+                    <div class="nk-sidebar-brand">
+                        <a href="html/index.html" class="logo-link nk-sidebar-logo">
+                            <img class="logo-light logo-img" src="./images/logo.png" srcset="./images/logo2x.png 2x" alt="logo">
+                            <img class="logo-dark logo-img" src="./images/logo-dark.png" srcset="./images/logo-dark2x.png 2x" alt="logo-dark">
+                        </a>
+                    </div>
+                </div><!-- .nk-sidebar-element -->
+                <div class="nk-sidebar-element nk-sidebar-body">
+                    <div class="nk-sidebar-content">
+                        <div class="nk-sidebar-menu" data-simplebar>
+
+
+                            <ul class="nk-menu">
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">MAIN NAVIGATION</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-dashboard"></em></span>
+                                        <span class="nk-menu-text">Dashboard</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/index.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-cart"></em></span>
+                                                <span class="nk-menu-text">Sales Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/index.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-user-list"></em></span>
+                                                <span class="nk-menu-text">CRM Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-staff.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-user-group"></em></span>
+                                                <span class="nk-menu-text">Staff Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-EOD.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-growth"></em></span>
+                                                <span class="nk-menu-text">EOD Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-member.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-user"></em></span>
+                                                <span class="nk-menu-text">Members Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-expiring-mbs.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-hourglass-end"></i></span>
+                                                <span class="nk-menu-text">Expiring Mbs Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-outstanding.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-money"></em></span>
+                                                <span class="nk-menu-text">Outstanding Record Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-invoice.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-file"></em></span>
+                                                <span class="nk-menu-text">Invoice Record Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-feedback.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-comment"></i></span>
+                                                <span class="nk-menu-text">Feedback Record Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/appointments.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-calendar-fill"></em></span>
+                                        <span class="nk-menu-text">Appointments</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/create-job.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-info"></em></span>
+                                        <span class="nk-menu-text">Create Job</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/view-job-cart.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-globe"></em></span>
+                                        <span class="nk-menu-text">View Job cart</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/customer-list.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-user-list"></em></span>
+                                        <span class="nk-menu-text">Customers</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/billing.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-wallet"></em></span>
+                                        <span class="nk-menu-text">Billing &amp; Payments</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">MANAGEMENT</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-user-list"></em></span>
+                                        <span class="nk-menu-text">Services</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/services.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-regular fa-handshake"></i></span>
+                                                <span class="nk-menu-text">Services</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/service-main.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-regular fa-handshake"></i></span>
+                                                <span class="nk-menu-text">Main Services</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">Packages</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-contact"></em></span>
+                                        <span class="nk-menu-text">Packages</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/package-category.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Package Catagory</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/package.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Packages</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">MEMBERSHIP</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="html/crm/membership.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                        <span class="nk-menu-text">Memberships</span>
+                                    </a>
+                                </li>
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">PRODUCTS</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-contact"></em></span>
+                                        <span class="nk-menu-text">Product</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/product-brands.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-handshake"></i></span>
+                                                <span class="nk-menu-text">Product Brand</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/products.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Purchase Products</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/product-retail.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Retail Products</span></a>
+                                        </li>
+                                        
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">VENDORS &amp; STOCK</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-package"></em></span>
+                                        <span class="nk-menu-text">Vendors &amp; Stock</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/products-master.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Products</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/vendors.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Vendors</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/vendor-payments.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Vendor Payments</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/stock-movements.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Stock Movements</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/low-stocks.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Low Stock</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/stock-alerts.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Stock Alerts</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/reorder-suggestions.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Reorder Suggestions</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">STAFF</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="html/crm/staff.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><i class="fa-solid fa-recycle"></i></span>
+                                        <span class="nk-menu-text">Staff</span>
+                                    </a>
+                                </li>
+
+
+                                <li class="nk-menu-heading"> <h6 class="overline-title text-primary-alt">PAYROLL</h6> </li><!-- .nk-menu-item --> <li class="nk-menu-item has-sub"> <a href="#" class="nk-menu-link nk-menu-toggle"> <span class="nk-menu-icon"><em class="icon ni ni-coins"></em></span> <span class="nk-menu-text">Payroll</span> </a> <ul class="nk-menu-sub"> <li class="nk-menu-item"> <a href="html/crm/salary-grade.html" class="nk-menu-link"> <span class="nk-menu-icon"><i class="fa-solid fa-money-bill-wave"></i></span> <span class="nk-menu-text">Salary grade</span> </a> </li> <li class="nk-menu-item"> <a href="html/crm/staff-salary.html" class="nk-menu-link"> <span class="nk-menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span> <span class="nk-menu-text">Staff Salary</span> </a> </li>
+                                <li class="nk-menu-item">
+                                                                            <a href="html/crm/staff-commission.html" class="nk-menu-link">
+                                                                                <span class="nk-menu-icon"><i class="fa-solid fa-percent"></i></span>
+                                                                                <span class="nk-menu-text">Staff Commission</span>
+                                                                            </a>
+                                                                        </li> </ul><!-- .nk-menu-sub --> </li><!-- .nk-menu-item --> <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">REPORTS</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-contact"></em></span>
+                                        <span class="nk-menu-text">Records</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/sales-records.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-chart-simple"></i></span>
+                                                <span class="nk-menu-text">Sales Records</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/members-records.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-chart-simple"></i></span>
+                                                <span class="nk-menu-text">Members Records</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/staff-records.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-person"></i></span>
+                                                <span class="nk-menu-text">Staff Records</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/invoice-record.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-person"></i></span>
+                                                <span class="nk-menu-text">Invoice Records</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/EOD-records.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-person"></i></span>
+                                                <span class="nk-menu-text">Eod Records</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/outstanding-record.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-person"></i></span>
+                                                <span class="nk-menu-text">Outstanding Bal</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/Feedback.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-person"></i></span>
+                                                <span class="nk-menu-text">Feedback</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/Mbs-to-be-expired.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Mbs to be Expired</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/Mbs-expired.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Mbs Expired</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">EXPENSES</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-contact"></em></span>
+                                        <span class="nk-menu-text">Expenses</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/expense-category.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-recycle"></i></span>
+                                                <span class="nk-menu-text">Expenses Catagory</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/expense.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-recycle"></i></span>
+                                                <span class="nk-menu-text">Expenses</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item --> 
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">Return to</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/index.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-dashlite-alt"></em></span>
+                                        <span class="nk-menu-text">Main Dashboard</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/components.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-layers-fill"></em></span>
+                                        <span class="nk-menu-text">All Components</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <hr>
+                                <li class="nk-menu-item">
+                                    <a href="#" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><i class="fa-solid fa-plus"></i></span>
+                                        <span class="nk-menu-text">Add</span></a>
+                                </li>
+
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/support.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-chat-circle-fill"></em></span>
+                                        <span class="nk-menu-text">Support</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/settings.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-setting-alt-fill"></em></span>
+                                        <span class="nk-menu-text">Settings</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                            </ul><!-- .nk-menu -->
+                        </div><!-- .nk-sidebar-menu -->
+                    </div><!-- .nk-sidebar-content -->
+                </div><!-- .nk-sidebar-element -->
+            </div>
+            <!-- sidebar @e -->
+            <!-- wrap @s -->
+            <div class="nk-wrap ">
+                <!-- main header @s -->
+                <div class="nk-header nk-header-fixed is-light">
+                    <div class="container-fluid">
+                        <div class="nk-header-wrap">
+                            <div class="nk-menu-trigger d-xl-none ms-n1">
+                                <a href="#" class="nk-nav-toggle nk-quick-nav-icon" data-target="sidebarMenu"><em class="icon ni ni-menu"></em></a>
+                            </div>
+                            <div class="nk-header-brand d-xl-none">
+                                <a href="html/index.html" class="logo-link">
+                                    <img class="logo-light logo-img" src="./images/logo.png" srcset="./images/logo2x.png 2x" alt="logo">
+                                    <img class="logo-dark logo-img" src="./images/logo-dark.png" srcset="./images/logo-dark2x.png 2x" alt="logo-dark">
+                                </a>
+                            </div><!-- .nk-header-brand -->
+                            <div class="nk-header-news d-none d-xl-block">
+                                <div class="nk-news-list">
+                                    <a class="nk-news-item" href="html/crm/pricing.html">
+                                        <div class="nk-news-icon">
+                                            <em class="icon ni ni-card-view"></em>
+                                        </div>
+                                        <div class="nk-news-text">
+                                            <p>Your Software is under trial version. <span> Upgrade Now . ....</span></p>
+                                            <em class="icon ni ni-external"></em>
+                                            </div>
+                                    </a>
+                                </div>
+                            </div><!-- .nk-header-news -->
+                            <div class="nk-header-tools">
+                                <ul class="nk-quick-nav">
+                                    <li class="dropdown language-dropdown d-none d-sm-block me-n1">
+                                        <a href="#" class="dropdown-toggle nk-quick-nav-icon" data-bs-toggle="dropdown">
+                                            <div class="quick-icon border border-light">
+                                                <img class="icon" src="./images/flags/indiaa.png" alt="">
+                                            </div>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-s1">
+                                            <ul class="language-list">
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <img src="./images/flags/india.png" alt="" class="language-flag">
+                                                        <span class="language-name">English</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <img src="./images/flags/spanish.png" alt="" class="language-flag">
+                                                        <span class="language-name">Español</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <img src="./images/flags/french.png" alt="" class="language-flag">
+                                                        <span class="language-name">Français</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <img src="./images/flags/turkey.png" alt="" class="language-flag">
+                                                        <span class="language-name">Türkçe</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li><!-- .dropdown -->
+                                    <li class="dropdown user-dropdown">
+                                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                                            <div class="user-toggle">
+                                                <div class="user-avatar sm">
+                                                    <em class="icon ni ni-user-alt"></em>
+                                                </div>
+                                                <div class="user-info d-none d-md-block">
+                                                    <div class="user-status">Administrator</div>
+                                                    <div class="user-name dropdown-indicator js-header-username">Abu Bin Ishityak</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-md dropdown-menu-end dropdown-menu-s1">
+                                            <div class="dropdown-inner user-card-wrap bg-lighter d-none d-md-block">
+                                                <div class="user-card">
+                                                    <div class="user-avatar">
+                                                        <span class="js-header-initials">AB</span>
+                                                    </div>
+                                                    <div class="user-info">
+                                                        <span class="lead-text js-header-fullname">Abu Bin Ishtiyak</span>
+                                                        <span class="sub-text js-header-email">info@softnio.com</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="dropdown-inner">
+                                                <ul class="link-list">
+                                                    <li><a href="html/user-profile-regular.html"><em class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
+                                                    <li><a href="html/user-profile-setting.html"><em class="icon ni ni-setting-alt"></em><span>Account Setting</span></a></li>
+                                                    <li><a href="html/user-profile-activity.html"><em class="icon ni ni-activity-alt"></em><span>Login Activity</span></a></li>
+                                                    <li><a class="dark-switch" href="#"><em class="icon ni ni-moon"></em><span>Dark Mode</span></a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="dropdown-inner">
+                                                <ul class="link-list">
+                                                    <li><a href="#" class="js-logout-btn"><em class="icon ni ni-signout"></em><span>Sign out</span></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li><!-- .dropdown -->
+                                    <li class="dropdown notification-dropdown me-n1">
+                                        <a href="#" class="dropdown-toggle nk-quick-nav-icon" data-bs-toggle="dropdown">
+                                            <div class="icon-status icon-status-info"><em class="icon ni ni-bell"></em></div>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-xl dropdown-menu-end dropdown-menu-s1">
+                                            <div class="dropdown-head">
+                                                <span class="sub-title nk-dropdown-title">Notifications</span>
+                                                <a href="#">Mark All as Read</a>
+                                            </div>
+                                            <div class="dropdown-body">
+                                                <div class="nk-notification">
+                                                    <div class="nk-notification-item dropdown-inner">
+                                                        <div class="nk-notification-icon">
+                                                            <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
+                                                        </div>
+                                                        <div class="nk-notification-content">
+                                                            <div class="nk-notification-text">You have requested to <span>Widthdrawl</span></div>
+                                                            <div class="nk-notification-time">2 hrs ago</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="nk-notification-item dropdown-inner">
+                                                        <div class="nk-notification-icon">
+                                                            <em class="icon icon-circle bg-success-dim ni ni-curve-down-left"></em>
+                                                        </div>
+                                                        <div class="nk-notification-content">
+                                                            <div class="nk-notification-text">Your <span>Deposit Order</span> is placed</div>
+                                                            <div class="nk-notification-time">2 hrs ago</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="nk-notification-item dropdown-inner">
+                                                        <div class="nk-notification-icon">
+                                                            <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
+                                                        </div>
+                                                        <div class="nk-notification-content">
+                                                            <div class="nk-notification-text">You have requested to <span>Widthdrawl</span></div>
+                                                            <div class="nk-notification-time">2 hrs ago</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="nk-notification-item dropdown-inner">
+                                                        <div class="nk-notification-icon">
+                                                            <em class="icon icon-circle bg-success-dim ni ni-curve-down-left"></em>
+                                                        </div>
+                                                        <div class="nk-notification-content">
+                                                            <div class="nk-notification-text">Your <span>Deposit Order</span> is placed</div>
+                                                            <div class="nk-notification-time">2 hrs ago</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="nk-notification-item dropdown-inner">
+                                                        <div class="nk-notification-icon">
+                                                            <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
+                                                        </div>
+                                                        <div class="nk-notification-content">
+                                                            <div class="nk-notification-text">You have requested to <span>Widthdrawl</span></div>
+                                                            <div class="nk-notification-time">2 hrs ago</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="nk-notification-item dropdown-inner">
+                                                        <div class="nk-notification-icon">
+                                                            <em class="icon icon-circle bg-success-dim ni ni-curve-down-left"></em>
+                                                        </div>
+                                                        <div class="nk-notification-content">
+                                                            <div class="nk-notification-text">Your <span>Deposit Order</span> is placed</div>
+                                                            <div class="nk-notification-time">2 hrs ago</div>
+                                                        </div>
+                                                    </div>
+                                                </div><!-- .nk-notification -->
+                                            </div><!-- .nk-dropdown-body -->
+                                            <div class="dropdown-foot center">
+                                                <a href="#">View All</a>
+                                            </div>
+                                        </div>
+                                    </li><!-- .dropdown -->
+                                </ul><!-- .nk-quick-nav -->
+                            </div><!-- .nk-header-tools -->
+                        </div><!-- .nk-header-wrap -->
+                    </div><!-- .container-fliud -->
+                </div>
+                <!-- main header @e -->
+                <!-- content @s -->
+                <div class="nk-content sr-page">
+                    <div class="container-fluid">
+                        <div class="nk-content-inner">
+                            <div class="nk-content-body">
+                                <div class="sr-hero">
+                                    <div>
+                                        <div class="sr-eyebrow"><i class="fa-solid fa-chart-line"></i> SALES &amp; REVENUE</div>
+                                        <h2 class="nk-block-title page-title">Sales Records</h2>
+                                        <p>Real-time sales history from service invoices and retail sales for your selected salon.</p>
+                                    </div>
+                                    <div class="sr-hero-actions">
+                                        <span id="sr-last-updated" class="sr-updated">Loading…</span>
+                                        <button id="sr-refresh" class="btn btn-outline-primary"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                                        <button id="sr-export" class="btn btn-primary"><i class="fa-solid fa-file-export"></i> Export CSV</button>
+                                    </div>
+                                </div>
+
+                                <div class="row g-gs sr-stats">
+                                    <div class="col-sm-6 col-xl-3">
+                                        <div class="card sr-stat-card"><div class="card-inner">
+                                            <div class="sr-stat-icon sr-blue"><i class="fa-solid fa-receipt"></i></div>
+                                            <div><div class="sr-stat-label">Sales Records</div><div id="sr-count" class="sr-stat-value">0</div><div class="sr-stat-note">Invoices + retail sales</div></div>
+                                        </div></div>
+                                    </div>
+                                    <div class="col-sm-6 col-xl-3">
+                                        <div class="card sr-stat-card"><div class="card-inner">
+                                            <div class="sr-stat-icon sr-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                                            <div><div class="sr-stat-label">Total Sales</div><div id="sr-total" class="sr-stat-value">₹0.00</div><div class="sr-stat-note">Gross recorded sales</div></div>
+                                        </div></div>
+                                    </div>
+                                    <div class="col-sm-6 col-xl-3">
+                                        <div class="card sr-stat-card"><div class="card-inner">
+                                            <div class="sr-stat-icon sr-purple"><i class="fa-solid fa-circle-check"></i></div>
+                                            <div><div class="sr-stat-label">Collected</div><div id="sr-collected" class="sr-stat-value">₹0.00</div><div class="sr-stat-note">Paid + membership used</div></div>
+                                        </div></div>
+                                    </div>
+                                    <div class="col-sm-6 col-xl-3">
+                                        <div class="card sr-stat-card"><div class="card-inner">
+                                            <div class="sr-stat-icon sr-orange"><i class="fa-solid fa-wallet"></i></div>
+                                            <div><div class="sr-stat-label">Membership Used</div><div id="sr-membership" class="sr-stat-value">₹0.00</div><div class="sr-stat-note">Prepaid membership payments</div></div>
+                                        </div></div>
+                                    </div>
+                                </div>
+
+                                <div class="card card-bordered card-stretch sr-main-card">
+                                    <div class="card-inner sr-filter-panel">
+                                        <div class="sr-filter-title"><div><h4>Sales history</h4><p>Search, filter and review every recorded sale.</p></div><span class="sr-live"><span></span> Live data</span></div>
+                                        <div class="row g-3 align-items-end">
+                                            <div class="col-xl-4 col-lg-6">
+                                                <label class="form-label">Search</label>
+                                                <div class="form-control-wrap sr-search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="sr-search" type="text" class="form-control" placeholder="Customer, phone, invoice or sale number"></div>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-3 col-sm-6">
+                                                <label class="form-label">Record type</label>
+                                                <select id="sr-type" class="form-select"><option value="all">All sales</option><option value="invoice">Service sales</option><option value="retail">Retail sales</option></select>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-3 col-sm-6">
+                                                <label class="form-label">Payment mode</label>
+                                                <input id="sr-payment" type="text" class="form-control" placeholder="Cash, UPI, Membership…">
+                                            </div>
+                                            <div class="col-xl-2 col-lg-3 col-sm-6">
+                                                <label class="form-label">From</label><input id="sr-start" type="date" class="form-control">
+                                            </div>
+                                            <div class="col-xl-2 col-lg-3 col-sm-6">
+                                                <label class="form-label">To</label><input id="sr-end" type="date" class="form-control">
+                                            </div>
+                                            <div class="col-12 d-flex justify-content-end">
+                                                <button id="sr-reset" class="btn btn-light"><i class="fa-solid fa-filter-circle-xmark"></i> Clear filters</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sr-table-scroll">
+                                        <div class="sr-table-head">
+                                            <div>Customer</div><div>Phone</div><div>Date</div><div>Sales Cost</div><div>Total Sales</div><div>Payment</div><div>Sales By</div><div>Invoice / Sale</div><div>Status</div><div>Action</div>
+                                        </div>
+                                        <div id="sales-records-body" class="nk-tb-list nk-tb-ulist sr-table">
+                                            <div class="sr-loading"><span class="spinner-border spinner-border-sm"></span><span>Loading real sales data…</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="card-inner sr-pagination-bar">
+                                        <div id="sr-pagination-info" class="sr-pagination-info">Showing 0 of 0 records</div>
+                                        <div class="sr-pagination-controls">
+                                            <label class="sr-pagination-info mb-0" for="sr-page-size">Rows per page</label>
+                                            <select id="sr-page-size" class="form-select form-select-sm sr-page-size" aria-label="Rows per page">
+                                                <option value="10" selected>10</option>
+                                                <option value="25">25</option>
+                                                <option value="50">50</option>
+                                                <option value="100">100</option>
+                                            </select>
+                                            <div id="sr-pagination" class="sr-pagination" aria-label="Sales records pagination"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="sr-note"><i class="fa-solid fa-circle-info"></i><span>Service sales come from generated invoices. Retail sales come from completed retail transactions. Data is automatically restricted to your selected salon and branch permissions.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- content @e -->
+                <!-- footer @s -->
+                <div class="nk-footer">
+                    <div class="container-fluid">
+                        <div class="nk-footer-wrap">
+                            <div class="nk-footer-copyright"> &copy; 2025 MiriSoft.
+                            </div>
+                            <div class="nk-footer-links">
+                                <ul class="nav nav-sm">
+                                    <li class="nav-item dropup">
+                                        <a href="#" class="dropdown-toggle dropdown-indicator has-indicator nav-link" data-bs-toggle="dropdown" data-offset="0,10"><span>English</span></a>
+                                        <div class="dropdown-menu dropdown-menu-sm dropdown-menu-end">
+                                            <ul class="language-list">
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <span class="language-name">English</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <span class="language-name">Español</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <span class="language-name">Français</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#" class="language-item">
+                                                        <span class="language-name">Türkçe</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a data-bs-toggle="modal" href="#region" class="nav-link"><em class="icon ni ni-globe"></em><span class="ms-1">Select Region</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- footer @e -->
+            </div>
+            <!-- wrap @e -->
+        </div>
+        <!-- main @e -->
+    </div>
+    <!-- app-root @e -->
+    <!-- select region modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="region">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <a href="#" class="close" data-bs-dismiss="modal"><em class="icon ni ni-cross-sm"></em></a>
+                <div class="modal-body modal-body-md">
+                    <h5 class="title mb-4">Select Your Country</h5>
+                    <div class="nk-country-region">
+                        <ul class="country-list text-center gy-2">
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/arg.png" alt="" class="country-flag">
+                                    <span class="country-name">Argentina</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/aus.png" alt="" class="country-flag">
+                                    <span class="country-name">Australia</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/bangladesh.png" alt="" class="country-flag">
+                                    <span class="country-name">Bangladesh</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/canada.png" alt="" class="country-flag">
+                                    <span class="country-name">Canada <small>(English)</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/china.png" alt="" class="country-flag">
+                                    <span class="country-name">Centrafricaine</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/china.png" alt="" class="country-flag">
+                                    <span class="country-name">China</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/french.png" alt="" class="country-flag">
+                                    <span class="country-name">France</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/germany.png" alt="" class="country-flag">
+                                    <span class="country-name">Germany</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/iran.png" alt="" class="country-flag">
+                                    <span class="country-name">Iran</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/italy.png" alt="" class="country-flag">
+                                    <span class="country-name">Italy</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/mexico.png" alt="" class="country-flag">
+                                    <span class="country-name">México</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/philipine.png" alt="" class="country-flag">
+                                    <span class="country-name">Philippines</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/portugal.png" alt="" class="country-flag">
+                                    <span class="country-name">Portugal</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/s-africa.png" alt="" class="country-flag">
+                                    <span class="country-name">South Africa</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/spanish.png" alt="" class="country-flag">
+                                    <span class="country-name">Spain</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/switzerland.png" alt="" class="country-flag">
+                                    <span class="country-name">Switzerland</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/uk.png" alt="" class="country-flag">
+                                    <span class="country-name">United Kingdom</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="country-item">
+                                    <img src="./images/flags/english.png" alt="" class="country-flag">
+                                    <span class="country-name">United State</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div><!-- .modal-content -->
+        </div><!-- .modla-dialog -->
+    </div><!-- .modal -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" aria-labelledby="offcanvasExampleLabel" id="editCustomer">
+        <div class="offcanvas-dialog offcanvas-lg" role="document">
+            <div class="offcanvas-content">
+                <a href="#" class="close" data-bs-dismiss="offcanvas" aria-label="Close">
+                    <em class="icon ni ni-cross-sm"></em>
+                </a>
+                <div class="offcanvas-body offcanvas-body-md row">
+                    <h5 class="offcanvas-title col-md-12">Edit Sales Record</h5>
+                    <form action="#" class="mt-2">
+                        
+                        
+                        <div class="row g-gs">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="name">Customer Name</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="name" placeholder="Enter Name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-phone">Phone</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" required id="add-phone" placeholder="Enter Phone Number">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-DOB">Date</label>
+                                    <div class="form-control-wrap">
+                                        <input type="date" class="form-control" id="add-DOB" placeholder="Enter date">
+                                    </div>
+                                </div>
+                            </div>
+                             
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-staff">Staff</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-staff" placeholder="Enter Staff Name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-payment">Payment Mode</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-payment" placeholder="Enter Payment Mode">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-cost">Sales Cost</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-cost" placeholder="Enter Sales Cost">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-total">Total Sales</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-total" placeholder="Enter Total Sales">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+                            
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <button data-bs-dismiss="offcanvas" type="submit" class="btn btn-primary">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div><!-- .Edit Modal-Content -->
+    <div class="offcanvas offcanvas-end" id="addcustomer" role="dialog" aria-modal="true" style="z-index: 99999;">
+        <div class="offcanvas-dialog offcanvas-lg" role="document">
+            <div class="offcanvas-content">
+                <a href="#" class="close" data-bs-dismiss="offcanvas" aria-label="Close">
+                    <em class="icon ni ni-cross-sm"></em>
+                </a>
+                <div class="offcanvas-header">
+                    <h5 id="offcanvasRightLabel">Offcanvas right</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body offcanvas-body-md row">
+                    <h5 class="offcanvas-title col-md-12">Add New Sales Record</h5>
+                    <form action="#" class="mt-2">
+                        
+                        
+                        <div class="row g-gs">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="name">Customer Name</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="name" placeholder="Enter Name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-phone">Phone</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" required id="add-phone" placeholder="Enter Phone Number">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-DOB">Date</label>
+                                    <div class="form-control-wrap">
+                                        <input type="date" class="form-control" id="add-DOB" placeholder="Enter date">
+                                    </div>
+                                </div>
+                            </div>
+                             
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-staff">Staff</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-staff" placeholder="Enter Staff Name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-payment">Payment Mode</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-payment" placeholder="Enter Payment Mode">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-cost">Sales Cost</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-cost" placeholder="Enter Sales Cost">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="add-total">Total Sales</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="form-control" id="add-total" placeholder="Enter Total Sales">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+                            
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <button data-bs-dismiss="offcanvas" type="submit" class="btn btn-primary">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div><!-- .Add Modal-Content -->
+    <!-- JavaScript -->
+    <script src="./assets/js/bundle.js?ver=3.2.3"></script>
+    <script src="./assets/js/scripts.js?ver=3.2.9"></script>
+    <!-- Token Manager for Refresh Token Support -->
+    <script src="./assets/js/token-manager.js?ver=1.0.3"></script>
+    <script src="./js/sales-records.js?ver=1.0.0"></script>
+
+<!-- Super Admin Sidebar Visibility -->
+<script>
+(function () {
+    function applySuperAdminSidebarRules() {
+        var role = (localStorage.getItem('role') || '').toLowerCase().trim();
+        if (role !== 'super_admin') return;
+
+        var sidebar = document.querySelector('.nk-sidebar');
+        if (!sidebar) return;
+
+        var hiddenLabels = new Set([
+            'appointments',
+            'create job',
+            'view job cart',
+            'services',
+            'packages',
+            'memberships',
+            'vendors & stock',
+            'staff',
+            'payroll',
+            'expenses'
+        ]);
+
+        // Hide only top-level sidebar menu items. Dashboard cards/content are untouched.
+        sidebar.querySelectorAll('.nk-menu-item').forEach(function (item) {
+            var directLink = item.querySelector(':scope > .nk-menu-link > .nk-menu-text');
+            if (!directLink) return;
+
+            var label = directLink.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+            if (hiddenLabels.has(label)) {
+                item.classList.add('super-admin-hidden-menu');
+                item.style.display = 'none';
+            }
+        });
+
+        // Remove a section heading only when that section has no remaining visible items.
+        var menu = sidebar.querySelector('.nk-menu');
+        if (!menu) return;
+
+        Array.from(menu.children).forEach(function (heading) {
+            if (!heading.classList.contains('nk-menu-heading')) return;
+
+            var hasVisibleItem = false;
+            var sibling = heading.nextElementSibling;
+            while (sibling && !sibling.classList.contains('nk-menu-heading')) {
+                if (sibling.classList.contains('nk-menu-item') &&
+                    !sibling.classList.contains('super-admin-hidden-menu')) {
+                    hasVisibleItem = true;
+                    break;
+                }
+                sibling = sibling.nextElementSibling;
+            }
+
+            if (!hasVisibleItem) {
+                heading.classList.add('super-admin-hidden-menu');
+                heading.style.display = 'none';
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applySuperAdminSidebarRules);
+    } else {
+        applySuperAdminSidebarRules();
+    }
+})();
+</script>
+</body>
+
+</html>

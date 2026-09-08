@@ -1,0 +1,22 @@
+MEMBERSHIP - CUSTOMER APPLY / DISCOUNT FEATURE
+===============================================
+
+This build adds:
+1. Assign an active Membership Plan to a customer from Customer List -> Edit.
+2. Assign/change/remove Membership directly from Create Job -> click the blue customer name.
+3. Create Job automatically detects the customer's active membership.
+4. Weekday / Weekend discount is selected from the job date.
+5. Minimum bill and maximum discount rules are respected.
+6. Membership discounts apply to standalone services only. Customer package services keep their fixed package price/GST.
+7. Membership discount is snapshotted onto the Job Cart when the job is created.
+8. View Job Cart shows the membership discount.
+9. Invoice creation applies the saved membership discount before GST and stores it in invoices.discount_amount.
+10. Customer List displays the active membership.
+11. customer_memberships table is created automatically by the API on first use.
+
+InfinityFree deployment:
+- Upload the ZIP contents normally.
+- The API self-creates the customer_memberships table and job_carts membership columns.
+- If your hosting account blocks ALTER/CREATE TABLE from PHP, run:
+  database_migration_customer_memberships.sql
+  and then add membership_id + membership_discount_amount columns to job_carts manually.

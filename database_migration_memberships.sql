@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS memberships (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  salon_id INT UNSIGNED NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  weekday_discount DECIMAL(6,2) NOT NULL DEFAULT 0,
+  weekend_discount DECIMAL(6,2) NOT NULL DEFAULT 0,
+  duration_days INT NOT NULL DEFAULT 0,
+  amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  initial_points DECIMAL(12,2) NOT NULL DEFAULT 0,
+  point_value DECIMAL(12,2) NOT NULL DEFAULT 0,
+  point_duration_days INT NOT NULL DEFAULT 0,
+  max_discount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  min_bill_amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  interval_days INT NOT NULL DEFAULT 0,
+  membership_type VARCHAR(50) NOT NULL DEFAULT 'Paid',
+  discount_type VARCHAR(50) NOT NULL DEFAULT 'Percentage',
+  status TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), KEY idx_memberships_salon (salon_id), KEY idx_memberships_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

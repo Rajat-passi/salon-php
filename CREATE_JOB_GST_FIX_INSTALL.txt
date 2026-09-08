@@ -1,0 +1,28 @@
+CREATE JOB CART GST FIX - INSTALLATION
+
+1. Upload the complete ZIP/project files to InfinityFree.
+2. Open phpMyAdmin for the same project database.
+3. Run the SQL in:
+   database_migration_service_package_gst.sql
+
+This migration adds:
+- services.gst_percent
+- customer_package_services.gst_percent
+
+4. Go to Services in the admin panel.
+5. Edit each service and set its GST % (for example 5, 12, or 18 as applicable to your business).
+6. When a new customer package is created, the service GST is saved into the package-service snapshot.
+7. On Create Job -> Package, the GST % is automatically displayed for every package service and included in the line total calculation.
+
+Important:
+- Existing services default to GST 0 because the old database did not contain a GST rate. The project cannot safely guess your business's GST rate.
+- Existing packages will fall back to the linked service's GST rate after the migration.
+- No existing service price/duration is changed by the migration.
+
+
+NEW PACKAGE SAVE FIX (latest build)
+- Create Job -> Save as Package now sends every selected service row together with its current GST %.
+- create_customer_package.php validates the service against the selected salon, creates the package, and then inserts every service into customer_package_services with its GST snapshot.
+- The package save is transactional: if any customer_package_services insert fails, the package creation is rolled back and the API returns the database error instead of silently creating an empty package.
+- The Create Job JavaScript cache version has been bumped to 2.9.0 so browsers load the corrected code.
+- If your phpMyAdmin screenshot already shows customer_package_services.gst_percent and services.gst_percent, DO NOT run the old GST migration again; those columns are already present.

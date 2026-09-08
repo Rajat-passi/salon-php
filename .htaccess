@@ -1,0 +1,36 @@
+# InfinityFree / Apache runtime rules
+DirectoryIndex index.php index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Forward Authorization: Bearer ... to PHP for JWT API endpoints.
+    RewriteCond %{HTTP:Authorization} ^(.*)
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+    # Never serve private/source-only folders directly.
+    RewriteRule ^(config|db|tests|scss)(/|$) - [F,L,NC]
+
+    # ---- Remove the .html extension from URLs ----
+    # 1) If someone requests /path/page.html directly, send the browser to
+    #    the clean /path/page URL instead (so the address bar never shows .html).
+    RewriteCond %{THE_REQUEST} \s/+(.*)\.html[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # 2) When the browser asks for the clean /path/page URL, quietly serve
+    #    the real page.html file from disk (no redirect, URL stays clean).
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.html -f
+    RewriteRule ^(.*)$ $1.html [L]
+</IfModule>
+
+<FilesMatch "(^\.|\.sql$|\.md$|\.txt$|\.log$|\.ini$|\.env$|\.bak$|\.backup$|\.dist$|\.sample$|composer\.(json|lock)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+

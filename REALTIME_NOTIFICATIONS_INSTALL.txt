@@ -1,0 +1,10 @@
+REALTIME HEADER NOTIFICATIONS
+
+The header notification feed now polls the server every 3 seconds. This is intentionally server-based rather than localStorage/BroadcastChannel, so separate browsers (Chrome and Edge) see the same new activity without refreshing.
+
+Sources:
+- Job created: job_carts.created_at + customer name
+- Low stock: stock_alerts.created_at + product name
+- Appointment booked: appointments.created_at + customer name + appointment time
+
+After uploading to InfinityFree, hard-refresh once (Ctrl+F5) to load assets/js/scripts.js version 3.2.6.

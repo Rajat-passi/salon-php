@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zxx" class="js">
+
+<head>
+    <base href="../../">
+    <meta charset="utf-8">
+    <meta name="author" content="Softnio">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
+    <!-- Fav Icon  -->
+    <link rel="shortcut icon" href="./images/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Page Title  -->
+    <title>Appointments | MIRI Admin Template</title>
+    <!-- StyleSheets  -->
+    <link rel="stylesheet" href="./assets/css/dashlite.css?ver=3.2.3">
+    <link id="skin-default" rel="stylesheet" href="./assets/css/theme.css?ver=3.2.3">
+    <link rel="stylesheet" href="./assets/css/mobile-responsive.css?v=3">
+</head>
+
+<body class="nk-body bg-lighter npc-general has-sidebar ">
+    <script>
+        // Restore the saved theme as early as possible to prevent a light-mode flash during navigation.
+        (function () {
+            try {
+                if (localStorage.getItem('nio-dark-mode') === '1') {
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <div class="nk-app-root">
+        <!-- main @s -->
+        <div class="nk-main ">
+            <!-- sidebar @s -->
+            <div class="nk-sidebar nk-sidebar-fixed is-dark " data-content="sidebarMenu">
+                <div class="nk-sidebar-element nk-sidebar-head">
+                    <div class="nk-menu-trigger">
+                        <a href="#" class="nk-nav-toggle nk-quick-nav-icon d-xl-none" data-target="sidebarMenu"><em class="icon ni ni-arrow-left"></em></a>
+                        <a href="#" class="nk-nav-compact nk-quick-nav-icon d-none d-xl-inline-flex" data-target="sidebarMenu"><em class="icon ni ni-menu"></em></a>
+                    </div>
+                    <div class="nk-sidebar-brand">
+                        <a href="html/index.html" class="logo-link nk-sidebar-logo">
+                            <img class="logo-light logo-img" src="./images/logo.png" srcset="./images/logo2x.png 2x" alt="logo">
+                            <img class="logo-dark logo-img" src="./images/logo-dark.png" srcset="./images/logo-dark2x.png 2x" alt="logo-dark">
+                        </a>
+                    </div>
+                </div><!-- .nk-sidebar-element -->
+                <div class="nk-sidebar-element nk-sidebar-body">
+                    <div class="nk-sidebar-content">
+                        <div class="nk-sidebar-menu" data-simplebar>
+
+
+                            <ul class="nk-menu">
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">MAIN NAVIGATION</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-dashboard"></em></span>
+                                        <span class="nk-menu-text">Dashboard</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/index.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-cart"></em></span>
+                                                <span class="nk-menu-text">Sales Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/index.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-user-list"></em></span>
+                                                <span class="nk-menu-text">CRM Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-staff.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-user-group"></em></span>
+                                                <span class="nk-menu-text">Staff Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-EOD.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-growth"></em></span>
+                                                <span class="nk-menu-text">EOD Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-member.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-user"></em></span>
+                                                <span class="nk-menu-text">Members Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-expiring-mbs.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-hourglass-end"></i></span>
+                                                <span class="nk-menu-text">Expiring Mbs Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-outstanding.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-money"></em></span>
+                                                <span class="nk-menu-text">Outstanding Record Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-invoice.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><em class="icon ni ni-file"></em></span>
+                                                <span class="nk-menu-text">Invoice Record Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                        <li class="nk-menu-item">
+                                            <a href="html/index-feedback.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-comment"></i></span>
+                                                <span class="nk-menu-text">Feedback Record Dashboard</span>
+                                            </a>
+                                        </li><!-- .nk-menu-item -->
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/appointments.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-calendar-fill"></em></span>
+                                        <span class="nk-menu-text">Appointments</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/create-job.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-info"></em></span>
+                                        <span class="nk-menu-text">Create Job</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/view-job-cart.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-globe"></em></span>
+                                        <span class="nk-menu-text">View Job cart</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/customer-list.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-user-list"></em></span>
+                                        <span class="nk-menu-text">Customers</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item">
+                                    <a href="html/crm/billing.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-wallet"></em></span>
+                                        <span class="nk-menu-text">Billing &amp; Payments</span>
+                                    </a>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">MANAGEMENT</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-user-list"></em></span>
+                                        <span class="nk-menu-text">Services</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/services.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-regular fa-handshake"></i></span>
+                                                <span class="nk-menu-text">Services</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/service-main.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-regular fa-handshake"></i></span>
+                                                <span class="nk-menu-text">Main Services</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">Packages</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-contact"></em></span>
+                                        <span class="nk-menu-text">Packages</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/package-category.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Package Catagory</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/package.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Packages</span></a>
+                                        </li>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">MEMBERSHIP</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="html/crm/membership.html" class="nk-menu-link">
+                                        <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                        <span class="nk-menu-text">Memberships</span>
+                                    </a>
+                                </li>
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">PRODUCTS</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-contact"></em></span>
+                                        <span class="nk-menu-text">Product</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/product-brands.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-handshake"></i></span>
+                                                <span class="nk-menu-text">Product Brand</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/products.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Purchase Products</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/product-retail.html" class="nk-menu-link">
+                                                <span class="nk-menu-icon"><i class="fa-solid fa-box"></i></span>
+                                                <span class="nk-menu-text">Retail Products</span></a>
+                                        </li>
+                                        
+                                    </ul><!-- .nk-menu-sub -->
+                                </li><!-- .nk-menu-item -->
+
+                                <li class="nk-menu-heading">
+                                    <h6 class="overline-title text-primary-alt">VENDORS &amp; STOCK</h6>
+                                </li><!-- .nk-menu-item -->
+                                <li class="nk-menu-item has-sub">
+                                    <a href="#" class="nk-menu-link nk-menu-toggle">
+                                        <span class="nk-menu-icon"><em class="icon ni ni-package"></em></span>
+                                        <span class="nk-menu-text">Vendors &amp; Stock</span>
+                                    </a>
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/products-master.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Products</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/vendors.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Vendors</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/vendor-payments.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Vendor Payments</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/stock-movements.html" class="nk-menu-link">
+                                                <span class="nk-menu-text">Stock Movements</span></a>
+                                        </li>
+                                        <li class="nk-menu-item">
+                                            <a href="html/crm/low-stocks.html" class="nk-menu-link">

@@ -1,0 +1,4 @@
+-- This basic version has been superseded.
+-- Use support_tickets_upgrade.sql (provided alongside the app zip) instead -
+-- it safely upgrades this same table (adds ticket_code, title, category,
+-- priority, etc.) whether or not you already ran this original file.

@@ -1,0 +1,186 @@
+/* ==========================================================================
+   MOBILE RESPONSIVE PATCH
+   Extra rules layered on top of dashlite.css / theme.css so every CRM page
+   (data tables, filters, action buttons, tabs, offcanvas forms) stays fully
+   usable on phone-sized screens without needing per-page edits.
+   Only kicks in below the "md" breakpoint used by Bootstrap/DashLite.
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+
+    /* ---- Prevent the whole page from stretching sideways ----
+       .nk-tb-item's min-width (below) is meant to make ONLY the table
+       scroll horizontally inside .nk-tb-list. But DashLite's layout is
+       built from nested flex containers (.nk-wrap, .nk-content-body,
+       .card, .card-inner-group, etc.), and flex items default to
+       min-width: auto, which stops them shrinking below their content's
+       natural size. Without an explicit override, that wide table
+       silently forces every ancestor - and the whole page - wider than
+       the phone's viewport, which is what caused the blank/cut-off area
+       on the right. Forcing min-width: 0 on the chain lets the table's
+       own overflow-x: auto do its job instead of the page doing it. */
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+    .nk-main,
+    .nk-wrap,
+    .nk-content,
+    .nk-content-inner,
+    .nk-content-body,
+    .container-fluid,
+    .nk-block,
+    .card,
+    .card-inner-group,
+    .card-title-group,
+    .nk-block-head,
+    .nk-block-between {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+    .card-inner {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ---- Data tables (nk-tb-list) ----
+       Column count varies a lot page to page (6-9 columns on some CRM
+       tables). Rather than hand-tuning every table, give the whole list a
+       horizontal scrollbar and a sensible minimum row width so columns
+       never get crushed unreadably - swipe sideways instead. */
+    .nk-tb-list {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        max-width: 100% !important;
+    }
+    .nk-tb-list .nk-tb-item {
+        display: flex !important;
+        min-width: 640px;
+        box-sizing: border-box;
+    }
+
+    /* Row action buttons (Edit / Delete / Approve / Reject / Convert etc.)
+       wrap onto their own line cleanly instead of overflowing off-screen. */
+    .nk-tb-col-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-end;
+        min-width: 160px;
+    }
+    .nk-tb-col-tools .btn,
+    .nk-tb-col-tools .dropdown {
+        white-space: nowrap;
+    }
+
+    /* ---- Filter cards (Brand / Vendor / Status / date-range rows) ----
+       Bootstrap's grid already stacks col-md-* to full width below md;
+       this just tightens the vertical rhythm so stacked filters don't feel
+       like one giant wall of inputs. */
+    .card-inner .row.g-3 > [class*="col-"] {
+        margin-bottom: 4px;
+    }
+    .card-inner .row.g-3 > [class*="col-"]:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ---- Tabs (Open/Resolved/All, Pending/Approved/... etc.) ----
+       Scroll sideways instead of squeezing tab labels or wrapping oddly. */
+    .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .nav-tabs .nav-item {
+        flex: 0 0 auto;
+    }
+    .nav-tabs .nav-link {
+        white-space: nowrap;
+    }
+
+    /* ---- Touch targets ----
+       Inputs/selects/buttons get a bit taller so they're comfortable to
+       tap with a finger, matching standard mobile touch-target guidance. */
+    .btn,
+    .form-control,
+    .form-select {
+        min-height: 42px;
+    }
+    .custom-control-input {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* ---- Offcanvas add/edit forms ----
+       Full-bleed on narrow phones instead of a fixed 400px panel that can
+       overflow the viewport on smaller devices. */
+    .offcanvas {
+        max-width: 100vw;
+    }
+
+    /* ---- Page header (title + Export/Add buttons) ----
+       Let the title and the button group wrap onto separate lines rather
+       than overlapping when both can't fit on one row. */
+    .nk-block-head-between,
+    .nk-block-between {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    /* ---- Dashboard / stat cards ----
+       Slightly tighter padding so more fits above the fold on a phone. */
+    .card-inner {
+        padding: 1rem;
+    }
+
+    /* ---- Page-header toolbar (search filters, Reset Search, Download
+       Excel, Export, Add "+") ----
+       This is a <ul class="nk-block-tools"> that can hold several text
+       filter inputs plus multiple buttons, all meant to sit in one row on
+       desktop. Nothing was forcing it to stack on phones, so every item
+       just got squeezed into an unusably narrow sliver. Stack everything
+       full-width instead. */
+    .nk-block-tools {
+        flex-wrap: wrap;
+        width: 100%;
+        row-gap: 8px;
+    }
+    .nk-block-tools > li {
+        width: 100%;
+    }
+    .nk-block-tools > li input.form-control,
+    .nk-block-tools > li input[type="button"],
+    .nk-block-tools > li > a.btn {
+        width: 100%;
+    }
+
+    /* ---- Card toolbar row (search / settings / filter icon buttons) ----
+       Hard-coded as flex-nowrap in the markup, which forces these icon
+       buttons onto a single line no matter how narrow the screen is.
+       Let them wrap instead of overflowing past the card edge. */
+    .card-tools .form-inline {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    /* Revealed search box (tap the search icon) should use the full row
+       width rather than a fixed inline size. */
+    .card-search.search-wrap {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    /* Extra-small phones: shrink the table's minimum row width a touch so
+       the horizontal scroll doesn't feel excessive on the smallest devices. */
+    .nk-tb-list .nk-tb-item {
+        min-width: 560px;
+    }
+}

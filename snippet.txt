@@ -1,0 +1,366 @@
+        document.getElementById("jc-search-btn")?.addEventListener("click", loadJobCarts);
+        document.getElementById("jc-search")?.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); loadJobCarts(); }
+        });
+    }
+
+    // ---- job cart details (view-job-cart-details.html) ----
+    function toLocalDatetimeInput(value) {
+        if (!value) return "";
+        // "2026-07-24 11:31:00" -> "2026-07-24T11:31"
+        return String(value).replace(" ", "T").slice(0, 16);
+    }
+
+    function toServerDatetime(value) {
+        // "2026-07-24T11:31" -> "2026-07-24 11:31:00"
+        return String(value).replace("T", " ") + ":00";
+    }
+
+    function jdServiceById(id) {
+        return jcRefs.services.find(s => String(s.id) === String(id));
+    }
+
+    function jdRowTotal(row) {
+        const qty = Math.max(1, parseInt(row.querySelector(".jd-row-qty")?.value, 10) || 1);
+        const price = Math.max(0, Number(row.querySelector(".jd-row-price")?.value || 0));
+        const gst = Math.max(0, Number(row.querySelector(".jd-row-gst")?.value || 0));
+        return qty * price * (1 + gst / 100);
+    }
+
+    function jdRecalcRow(row) {
+        const total = row.querySelector(".jd-row-total");
+        if (total) total.textContent = money(jdRowTotal(row));
+        jdRecalcSummary();
+    }
+
+    function jdRecalcSummary() {
+        const rows = Array.from(document.querySelectorAll("#jd-services-body tr[data-jd-row]"));
+        let duration = 0, subtotal = 0;
+        rows.forEach(row => {
+            const qty = Math.max(1, parseInt(row.querySelector(".jd-row-qty")?.value, 10) || 1);
+            duration += (Number(row.dataset.duration || 0) || 0) * qty;
+            subtotal += jdRowTotal(row);
+        });
+        const count = rows.length;
+        const countEl = document.getElementById("jd-summary-count");
+        const durEl = document.getElementById("jd-summary-duration");
+        const subEl = document.getElementById("jd-summary-subtotal");
+        if (countEl) countEl.textContent = count;
+        if (durEl) durEl.textContent = duration + " min";
+        if (subEl) subEl.textContent = money(subtotal);
+    }
+
+    function jdPopulateMainServices(select, selectedId) {
+        select.innerHTML = '<option value="">Select main service</option>' +
+            (jcRefs.main_services || []).map(m => `<option value="${m.id}" ${String(m.id) === String(selectedId || "") ? "selected" : ""}>${escapeHtml(m.name)}</option>`).join("");
+    }
+
+    function jdPopulateServices(select, mainId, selectedId) {
+        const services = (jcRefs.services || []).filter(s => !mainId || String(s.main_service_id) === String(mainId));
+        select.innerHTML = '<option value="">Select service</option>' + services.map(s =>
+            `<option value="${s.id}" data-price="${s.price}" data-duration="${s.duration || 0}" data-gst-percent="${s.gst_percent ?? 0}" data-main-service-id="${s.main_service_id || ""}" ${String(s.id) === String(selectedId || "") ? "selected" : ""}>${escapeHtml(s.name)} — ${money(s.price)}</option>`
+        ).join("");
+    }
+
+    function jdPopulateStaff(select, selectedId) {
+        select.innerHTML = '<option value="">Assign later</option>' +
+            (jcRefs.staff || []).map(st => `<option value="${st.id}" ${String(st.id) === String(selectedId || "") ? "selected" : ""}>${escapeHtml(st.name)}</option>`).join("");
+    }
+
+    function jdBuildRow(item, isActive) {
+        const row = document.createElement("tr");
+        row.dataset.jdRow = "1";
+        row.dataset.itemId = String(item?.real_id ?? item?.id ?? "");
+        row.dataset.serviceId = String(item?.service_id ?? "");
+        row.dataset.duration = String(item?.duration ?? 0);
+        row.dataset.packageId = String(item?.package_id ?? "");
+        row.dataset.originalServiceId = String(item?.service_id ?? "");
+
+        const svc = jdServiceById(item?.service_id);
+        const mainId = item?.main_service_id ?? svc?.main_service_id ?? "";
+        const price = Number(item?.display_price ?? item?.price ?? svc?.price ?? 0);
+        const gst = Number(item?.display_gst_percent ?? item?.gst_percent ?? svc?.gst_percent ?? 0);
+        const qty = Math.max(1, Number(item?.qty ?? 1));
+        const staffId = item?.staff_id ?? "";
+
+        row.innerHTML = `
+            <td><select class="form-select form-select-sm jd-row-main"></select></td>
+            <td><select class="form-select form-select-sm jd-row-service"></select></td>
+            <td><select class="form-select form-select-sm jd-row-staff"></select></td>
+            <td><input type="number" inputmode="numeric" class="form-control form-control-sm jd-row-qty" value="${qty}" min="1" step="1"></td>
+            <td><input type="number" inputmode="decimal" class="form-control form-control-sm jd-row-price" value="${price.toFixed(2)}" min="0" step="0.01"></td>
+            <td><div class="input-group input-group-sm"><input type="number" inputmode="decimal" class="form-control form-control-sm jd-row-gst" value="${gst}" min="0" step="0.01"><span class="input-group-text">%</span></div></td>
+            <td class="text-end fw-medium jd-row-total">₹0.00</td>
+            <td class="text-center text-nowrap">
+                ${isActive ? `<button type="button" class="btn btn-sm btn-outline-primary jd-row-save me-1">Save</button><button type="button" class="btn btn-sm btn-outline-danger jd-row-remove">×</button>` : "—"}
+            </td>`;
+
+        jdPopulateMainServices(row.querySelector(".jd-row-main"), mainId);
+        jdPopulateServices(row.querySelector(".jd-row-service"), mainId, item?.service_id);
+        jdPopulateStaff(row.querySelector(".jd-row-staff"), staffId);
+
+        if (!isActive) row.querySelectorAll("input,select,button").forEach(el => el.disabled = true);
+
+        row.querySelector(".jd-row-main")?.addEventListener("change", function() {
+            jdPopulateServices(row.querySelector(".jd-row-service"), this.value, "");
+            row.dataset.serviceId = "";
+            row.dataset.duration = "0";
+            row.querySelector(".jd-row-price").value = "0.00";
+            row.querySelector(".jd-row-gst").value = "0";
+            jdRecalcRow(row);
+        });
+        row.querySelector(".jd-row-service")?.addEventListener("change", function() {
+            const opt = this.options[this.selectedIndex];
+            const svc2 = jdServiceById(this.value);
+            row.dataset.serviceId = this.value || "";
+            row.dataset.duration = String(svc2?.duration ?? opt?.dataset.duration ?? 0);
+            row.querySelector(".jd-row-price").value = Number(svc2?.price ?? opt?.dataset.price ?? 0).toFixed(2);
+            row.querySelector(".jd-row-gst").value = String(Number(svc2?.gst_percent ?? opt?.dataset.gstPercent ?? 0));
+            const main = row.querySelector(".jd-row-main");
+            if (main && (svc2?.main_service_id ?? opt?.dataset.mainServiceId)) main.value = String(svc2?.main_service_id ?? opt.dataset.mainServiceId);
+            jdRecalcRow(row);
+        });
+        row.querySelector(".jd-row-staff")?.addEventListener("change", () => jdRecalcRow(row));
+        ["jd-row-qty","jd-row-price","jd-row-gst"].forEach(cls => row.querySelector("."+cls)?.addEventListener("input", () => jdRecalcRow(row)));
+
+        row.querySelector(".jd-row-remove")?.addEventListener("click", async () => {
+            const itemId = parseInt(row.dataset.itemId, 10) || 0;
+            if (!itemId) { row.remove(); jdRecalcSummary(); return; }
+            if (!confirm("Remove this service from the job cart?")) return;
+            await apiJson("remove_job_cart_service.php", {method:"POST", headers:authHeaders(true), body:JSON.stringify({job_cart_id:jcActiveCartId,item_id:itemId,salon_id:salonId()})});
+            loadJobCartDetails();
+        });
+
+        row.querySelector(".jd-row-save")?.addEventListener("click", async () => {
+            const serviceId = parseInt(row.dataset.serviceId, 10) || 0;
+            if (!serviceId) { alert("Please select a service."); return; }
+            const payload = {
+                job_cart_id: jcActiveCartId,
+                item_id: parseInt(row.dataset.itemId, 10) || 0,
+                service_id: serviceId,
+                original_service_id: parseInt(row.dataset.originalServiceId,10) || 0,
+                staff_id: row.querySelector(".jd-row-staff")?.value || null,
+                qty: Math.max(1, parseInt(row.querySelector(".jd-row-qty")?.value,10) || 1),
+                price: Math.max(0, Number(row.querySelector(".jd-row-price")?.value || 0)),
+                gst_percent: Math.max(0, Number(row.querySelector(".jd-row-gst")?.value || 0)),
+                salon_id: salonId()
+            };
+            try {
+                if (payload.item_id) {
+                    await apiJson("update_job_cart_service.php", {method:"POST", headers:authHeaders(true), body:JSON.stringify(payload)});
+                } else {
+                    await apiJson("add_job_cart_service.php", {method:"POST", headers:authHeaders(true), body:JSON.stringify(payload)});
+                }
+                loadJobCartDetails();
+            } catch (e) { alert(e.message || "Could not save service"); }
+        });
+        jdRecalcRow(row);
+        return row;
+    }
+
+    async function loadJobCartDetails() {
+        const id = new URLSearchParams(location.search).get("id");
+        const alertBox = document.getElementById("jd-alert");
+        alertBox.classList.add("d-none");
+        if (!id) {
+            alertBox.textContent = "No job cart selected.";
+            alertBox.classList.remove("d-none");
+            document.getElementById("jd-loading").classList.add("d-none");
+            return;
+        }
+        try {
+            const data = await apiJson("get_job_cart.php?id=" + encodeURIComponent(id) + "&salon_id=" + encodeURIComponent(salonId()), { headers: authHeaders() });
+            const cart = data.data;
+            const cartId = parseInt(cart.real_id ?? cart.id, 10) || 0;
+            const isActive = cart.status === "ACTIVE";
+            const badgeClass = { ACTIVE: "bg-info", COMPLETED: "bg-success", CANCELLED: "bg-danger" }[cart.status] || "bg-secondary";
+            document.getElementById("jd-code").textContent = cart.job_cart_code;
+            document.getElementById("jd-subtitle").textContent = (cart.customer_name || "Walk-in") + " • " + cart.start_time;
+            document.getElementById("jd-status-badge").textContent = cart.status;
+            document.getElementById("jd-status-badge").className = "badge " + badgeClass;
+            document.getElementById("jd-branch-name").textContent = cart.branch_name || "No branch";
+            document.getElementById("jd-customer-name").value = cart.customer_name || "";
+            document.getElementById("jd-customer-name").disabled = !isActive;
+            document.getElementById("jd-phone").value = cart.customer_phone || "";
+            document.getElementById("jd-phone").disabled = !isActive;
+            document.getElementById("jd-start-time").value = toLocalDatetimeInput(cart.start_time);
+            document.getElementById("jd-start-time").disabled = !isActive;
+            document.getElementById("jd-note").value = cart.booking_note || "";
+            document.getElementById("jd-note").disabled = !isActive;
+            document.getElementById("jd-save-btn").style.display = isActive ? "" : "none";
+            if (!jcRefs.staff.length || !jcRefs.services.length) await loadJobCartRefsForSalon(cart.salon_id);
+            const staffSelect = document.getElementById("jd-staff");
+            staffSelect.innerHTML = '<option value="">Unassigned</option>' + jcRefs.staff.map(s => `<option value="${s.id}" ${String(s.id)===String(cart.staff_id)?"selected":""}>${escapeHtml(s.name)} — ${escapeHtml(s.job_role || "")}</option>`).join("");
+            staffSelect.disabled = !isActive;
+
+            const body = document.getElementById("jd-services-body");
+            body.innerHTML = "";
+            const services = cart.services || [];
+            services.forEach(item => body.appendChild(jdBuildRow(item, isActive)));
+            if (!services.length) body.innerHTML = `<tr><td colspan="8" class="text-center text-soft py-4">No services added yet.</td></tr>`;
+            document.getElementById("jd-add-service-wrap").style.display = isActive ? "" : "none";
+            document.getElementById("jd-services-action-head").style.display = isActive ? "" : "none";
+
+            const invoiceBtn=document.getElementById("jd-invoice-btn");
+            if(invoiceBtn){ if(cart.status==="COMPLETED"||cart.status==="CANCELLED"){invoiceBtn.classList.remove("d-none");invoiceBtn.href=new URL("html/crm/view-invoice.html",document.baseURI).href+"?job_cart_id="+cartId;}else invoiceBtn.classList.add("d-none"); }
+
+            const packages=cart.packages||[];
+            const packagesCard=document.getElementById("jd-packages-card");
+            if(packages.length){
+                packagesCard.style.display="";
+                document.getElementById("jd-packages-list").innerHTML=packages.map((pkg,idx)=>{const collapseId="jd-pkg-collapse-"+idx;return `<div class="border rounded mb-2"><button type="button" class="btn w-100 d-flex justify-content-between align-items-center text-start px-3 py-2" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="false"><span><em class="icon ni ni-package me-1"></em>${escapeHtml(pkg.package_name||pkg.package_code)}</span><span class="d-flex align-items-center gap-2"><span class="badge ${pkg.status==="ACTIVE"?"bg-success":"bg-secondary"}">${escapeHtml(pkg.status)}</span><span class="text-soft">${money(pkg.gst_inclusive_total??pkg.total_price)}</span><em class="icon ni ni-chevron-down"></em></span></button><div class="collapse" id="${collapseId}"><div class="p-3 pt-0"><ul class="list-unstyled mb-2 mt-2">${(pkg.services||[]).map(s=>`<li class="d-flex justify-content-between"><span>${escapeHtml(s.service_name)}</span><span>${money(s.gst_inclusive_total??(Number(s.price||0)*(1+Number(s.gst_percent||0)/100)))}</span></li>`).join("")}</ul><div class="d-flex justify-content-between fw-medium border-top pt-2"><span>Total</span><span>${money(pkg.gst_inclusive_total??pkg.total_price)}</span></div></div></div></div>`;}).join("");
+            } else packagesCard.style.display="none";
+            document.getElementById("jd-actions").classList.toggle("d-none", !isActive);
+            jcActiveCartId=cartId;
+            jdRecalcSummary();
+            document.getElementById("jd-loading").classList.add("d-none");
+            document.getElementById("jd-content").classList.remove("d-none");
+        } catch(error){document.getElementById("jd-loading").classList.add("d-none");alertBox.textContent=error.message||"Could not load this job cart";alertBox.classList.remove("d-none");}
+    }
+
+    // ---- invoice details (view-invoice.html) ----
+    async function loadInvoiceDetails() {
+        const params = new URLSearchParams(location.search);
+        const jobCartId = params.get("job_cart_id");
+        const appointmentId = params.get("appointment_id");
+        const alertBox = document.getElementById("inv-alert");
+        alertBox.classList.add("d-none");
+
+        if (!jobCartId && !appointmentId) {
+            alertBox.textContent = "No job cart or appointment selected.";
+            alertBox.classList.remove("d-none");
+            document.getElementById("inv-loading").classList.add("d-none");
+            return;
+        }
+
+        try {
+            const endpoint = jobCartId
+                ? "get_invoice_by_job_cart.php?job_cart_id=" + encodeURIComponent(jobCartId) + "&salon_id=" + encodeURIComponent(salonId())
+                : "get_invoice_by_appointment.php?appointment_id=" + encodeURIComponent(appointmentId) + "&salon_id=" + encodeURIComponent(salonId());
+            const data = await apiJson(endpoint, { headers: authHeaders() });
+            const inv = data.data;
+
+            document.getElementById("inv-code").textContent = inv.invoice_code;
+            document.getElementById("inv-date-line").textContent = "Created " + inv.invoice_date;
+            document.getElementById("inv-salon-name").textContent = inv.salon_name || "Salon";
+            document.getElementById("inv-customer-name").textContent = inv.customer_name || "Walk-in";
+            document.getElementById("inv-customer-phone").textContent = inv.customer_phone || "";
+            document.getElementById("inv-id-value").textContent = inv.invoice_code;
+            document.getElementById("inv-date-value").textContent = inv.invoice_date;
+
+            const badge = document.getElementById("inv-status-badge");
+            const isPaid = inv.payment_status === "PAID";
+            const isCancelled = inv.payment_status === "CANCELLED";
+            badge.textContent = inv.payment_status;
+            badge.className = "badge " + (isPaid ? "bg-success" : isCancelled ? "bg-danger" : "bg-warning");
+
+            document.getElementById("inv-items-body").innerHTML = (inv.items || []).map(item => `
+                <tr>
+                    <td>${escapeHtml(item.service_name)}</td>
+                    <td class="text-end">${money(item.unit_price)}</td>
+                    <td class="text-end">${escapeHtml(item.quantity)}</td>
+                    <td class="text-end">${money(item.line_total)}</td>
+                </tr>
+            `).join("");
+
+            document.getElementById("inv-subtotal").textContent = money(inv.subtotal_amount);
+            document.getElementById("inv-discount").textContent = "- " + money(inv.discount_amount);
+            document.getElementById("inv-tax").textContent = money(inv.tax_amount);
+            document.getElementById("inv-total").textContent = money(inv.total_amount);
+            document.getElementById("inv-paid").textContent = money(inv.paid_amount);
+            document.getElementById("inv-balance").textContent = money(inv.balance_amount);
+
+            const gstNumberWrap = document.getElementById("inv-gst-number-wrap");
+            if (inv.gst_number) {
+                document.getElementById("inv-gst-number").textContent = inv.gst_number;
+                gstNumberWrap.classList.remove("d-none");
+            } else {
+                gstNumberWrap.classList.add("d-none");
+            }
+            const gstPercent = Number(inv.gst_percent || 0);
+            document.getElementById("inv-gst-percent-label").textContent = gstPercent > 0 ? `(GST ${gstPercent}%)` : "";
+
+            document.getElementById("inv-loading").classList.add("d-none");
+            document.getElementById("inv-content").classList.remove("d-none");
+        } catch (error) {
+            document.getElementById("inv-loading").classList.add("d-none");
+            alertBox.textContent = error.message || "Could not load this invoice";
+            alertBox.classList.remove("d-none");
+        }
+    }
+
+    async function loadJobCartRefsForSalon(salonIdValue) {
+        const query = salonIdValue ? "?salon_id=" + encodeURIComponent(salonIdValue) : (salonId() ? "?salon_id=" + encodeURIComponent(salonId()) : "");
+        const data = await apiJson("get_job_cart_references.php" + query, { headers: authHeaders() });
+        jcRefs = data.data || { salons: [], branches: [], staff: [], services: [], main_services: [] };
+    }
+
+    let jcActiveCartId = null;
+
+    window.removeJobCartService = async function (itemId) {
+        if (!jcActiveCartId || !itemId) return;
+        if (!confirm("Remove this service from the job cart?")) return;
+        await apiJson("remove_job_cart_service.php", { method: "POST", headers: authHeaders(true), body: JSON.stringify({ job_cart_id: jcActiveCartId, item_id: itemId, salon_id: salonId() }) });
+        loadJobCartDetails();
+    };
+
+    function setupJobCartDetailsPage() {
+        loadJobCartDetails();
+
+        document.getElementById("jd-save-btn")?.addEventListener("click", async function () {
+            if (!jcActiveCartId) return;
+            const payload = {
+                id: jcActiveCartId,
+                salon_id: salonId(),
+                customer_name: document.getElementById("jd-customer-name").value.trim(),
+                phone: document.getElementById("jd-phone").value.trim(),
+                start_time: toServerDatetime(document.getElementById("jd-start-time").value),
+                staff_id: document.getElementById("jd-staff").value || null,
+                booking_note: document.getElementById("jd-note").value.trim()
+            };
+            await apiJson("update_job_cart.php", { method: "POST", headers: authHeaders(true), body: JSON.stringify(payload) });
+            loadJobCartDetails();
+        });
+
+        document.getElementById("jd-add-service-btn")?.addEventListener("click", function () {
+            if (!jcActiveCartId) return;
+            const body = document.getElementById("jd-services-body");
+            const empty = body.querySelector('tr:not([data-jd-row])');
+            if (empty) empty.remove();
+            const row = jdBuildRow({ service_id: "", price: 0, gst_percent: 0, qty: 1, staff_id: null }, true);
+            body.appendChild(row);
+            row.querySelector(".jd-row-main")?.focus();
+            jdRecalcSummary();
+        });
+
+        document.getElementById("jd-confirm-btn")?.addEventListener("click", async function () {
+            if (!jcActiveCartId || !confirm("Confirm this job cart?")) return;
+            await apiJson("confirm_job_cart.php", { method: "POST", headers: authHeaders(true), body: JSON.stringify({ id: jcActiveCartId, salon_id: salonId() }) });
+            loadJobCartDetails();
+        });
+
+        document.getElementById("jd-cancel-btn")?.addEventListener("click", async function () {
+            if (!jcActiveCartId || !confirm("Cancel this job cart?")) return;
+            await apiJson("cancel_job_cart.php", { method: "POST", headers: authHeaders(true), body: JSON.stringify({ id: jcActiveCartId, salon_id: salonId() }) });
+            loadJobCartDetails();
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // BILLING & PAYMENTS (billing.html)
+    // ------------------------------------------------------------------
+    let bpTab = "invoices";
+    let bpInvoicesCache = [];
+
+    const bpStatusBadge = { UNPAID: "bg-warning", PARTIAL: "bg-info", PAID: "bg-success", CANCELLED: "bg-danger" };
+
+    function invoiceRow(item) {
+        const rowId = parseInt(item.real_id ?? item.id, 10) || 0;
+        const badge = bpStatusBadge[item.payment_status] || "bg-secondary";
+        const canPay = item.payment_status === "UNPAID" || item.payment_status === "PARTIAL";
+        const canCancel = item.payment_status === "UNPAID";
+        const viewUrl = item.job_cart_id ? new URL("html/crm/view-invoice.html", document.baseURI).href + "?job_cart_id=" + item.job_cart_id : null;
+        return `
+            <div class="nk-tb-item">
+                <div class="nk-tb-col"><span class="tb-lead">${escapeHtml(item.invoice_code)}</span></div>
+                <div class="nk-tb-col tb-col-md"><span>${escapeHtml(item.customer_name || "—")}<br><small class="text-soft">${escapeHtml(item.customer_phone || "")}</small></span></div>

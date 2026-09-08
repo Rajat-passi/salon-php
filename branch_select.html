@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Branch | MIRISOFT SOLUTIONS</title>
+<style>
+    :root{
+        --navy:#0b2f63;
+        --blue:#2457ee;
+        --blue-soft:#eef4ff;
+        --text:#102f62;
+        --muted:#7183a0;
+        --border:#e7ecf5;
+        --page:#f7f9fd;
+    }
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    body{
+        font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+        background:linear-gradient(135deg,#f7f9fd 0%,#ffffff 48%,#f5f8ff 100%);
+        color:var(--text);
+        padding:18px 20px;
+    }
+    .page-shell{
+        width:min(900px,100%);
+        min-height:calc(100vh - 36px);
+        margin:0 auto;
+        background:rgba(255,255,255,.94);
+        border:1px solid #e5eaf3;
+        border-radius:14px;
+        box-shadow:0 8px 28px rgba(21,48,91,.08);
+        display:flex;
+        flex-direction:column;
+        overflow:hidden;
+    }
+    .content{width:min(730px,calc(100% - 48px));margin:0 auto;padding:26px 0 24px;flex:1}
+    .brand{text-align:center;margin:0 0 14px}
+    .brand img{width:130px;max-width:42vw;height:auto;display:inline-block}
+    .header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+    .heading h1{font-size:24px;line-height:1.2;margin:0 0 7px;font-weight:750;letter-spacing:-.35px;color:#102f62}
+    .heading p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:440px}
+    .top-actions{display:flex;gap:10px;flex-shrink:0}
+    button{font:inherit}
+    .top-btn{height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--blue);font-weight:650;font-size:13px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+    .view-all-btn{
+        position:relative;
+        overflow:hidden;
+        background:linear-gradient(135deg,#173f9f 0%,#2457ee 55%,#4b78ff 100%);
+        color:#fff;
+        border-color:#2457ee;
+        box-shadow:0 6px 16px rgba(36,87,238,.22);
+    }
+    .view-all-btn::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.20) 48%,transparent 72%);
+        transform:translateX(-120%);
+        transition:transform .5s ease;
+    }
+    .view-all-btn:hover{
+        transform:translateY(-2px);
+        box-shadow:0 9px 22px rgba(36,87,238,.30);
+        background:linear-gradient(135deg,#123887 0%,#1d4ddd 55%,#416ff4 100%);
+    }
+    .view-all-btn:hover::before{transform:translateX(120%)}
+    .view-all-btn:active{transform:translateY(0);box-shadow:0 4px 12px rgba(36,87,238,.20)}
+    .view-all-btn:focus-visible{outline:3px solid rgba(36,87,238,.20);outline-offset:2px}
+    .view-all-icon{width:18px;height:18px;display:grid;place-items:center;position:relative;z-index:1}
+    .view-all-icon svg{width:18px;height:18px}
+    .view-all-label,.view-all-arrow{position:relative;z-index:1}
+    .view-all-arrow{font-size:15px;line-height:1;transition:transform .18s ease}
+    .view-all-btn:hover .view-all-arrow{transform:translateX(3px)}
+    .add-btn{background:#fff;color:var(--blue)}
+    .add-btn:hover{background:#f4f7ff;transform:translateY(-1px)}
+    .edit-btn{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(36,87,238,.18)}
+    .edit-btn:hover:not(:disabled){background:#1c4be0;transform:translateY(-1px)}
+    .edit-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+    .branches{display:flex;flex-direction:column;gap:8px}
+    .branch-card{
+        width:100%;min-height:68px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;
+        background:#fff;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;
+        box-shadow:0 2px 8px rgba(25,55,105,.035);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+    }
+    .branch-card:hover{transform:translateY(-1px);border-color:#cbd8ff;box-shadow:0 7px 18px rgba(31,72,160,.09);background:#fcfdff}
+    .branch-card:focus-visible{outline:3px solid rgba(36,87,238,.18);outline-offset:2px}
+    .branch-icon{width:46px;height:46px;flex:0 0 46px;border-radius:8px;background:#f1f5ff;display:grid;place-items:center;color:#2457ee}
+    .branch-icon svg{width:29px;height:29px}
+    .branch-info{min-width:0;flex:1}
+    .branch-name{display:block;font-size:14px;font-weight:720;color:#173764;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+    .branch-date{display:block;font-size:11.5px;color:#7d8ca5}.branch-salon{display:block;font-size:11px;color:#2457ee;margin-top:2px;font-weight:600}
+    .branch-edit-action{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:7px;background:transparent;color:#2457ee;display:grid;place-items:center;cursor:pointer;transition:background .18s ease,transform .18s ease,color .18s ease}
+    .branch-edit-action:hover{background:#eef4ff;transform:scale(1.06);color:#1747d8}
+    .branch-delete-action{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:7px;background:transparent;color:#dc3545;display:grid;place-items:center;cursor:pointer;transition:background .18s ease,transform .18s ease,color .18s ease}
+    .branch-delete-action:hover{background:#fff0f1;transform:scale(1.06);color:#bb2d3b}
+    .branch-delete-action:focus-visible{outline:3px solid rgba(220,53,69,.18);outline-offset:2px}
+    .branch-delete-action svg{width:18px;height:18px}
+    .branch-edit-action:focus-visible{outline:3px solid rgba(36,87,238,.18);outline-offset:2px}
+    .branch-edit-action svg{width:18px;height:18px}
+    .state{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px}
+    .empty-state{display:none}
+    .error,.success{font-size:12.5px;margin-top:10px;padding:9px 12px;border-radius:7px;display:none}
+    .error{color:#b42318;background:#fff2f0;border:1px solid #ffd5cf}
+    .success{color:#137a46;background:#effaf3;border:1px solid #c9efd9}
+    footer{border-top:1px solid #edf0f5;padding:16px 20px;text-align:center;color:#7c8aa0;font-size:11.5px}
+    .modal{position:fixed;inset:0;background:rgba(7,25,53,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+    .modal-card{width:min(390px,100%);background:#fff;border-radius:12px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+    .modal-card h2{margin:0 0 6px;font-size:18px;color:#123363}.modal-card p{margin:0 0 15px;color:var(--muted);font-size:12.5px;line-height:1.5}
+    input{width:100%;height:42px;border:1px solid #dce3ef;border-radius:7px;padding:0 12px;font-size:14px;outline:none}
+    input:focus{border-color:#7b9cff;box-shadow:0 0 0 3px rgba(36,87,238,.09)}
+    .modal-actions{display:flex;gap:9px;margin-top:14px}.modal-actions button{height:40px;flex:1;border-radius:7px;border:1px solid #dce3ef;cursor:pointer;font-weight:650}
+    .cancel-btn{background:#f4f6f9;color:#44516a}.add-submit-btn{background:#2457ee;color:#fff;border-color:#2457ee!important}
+    .modal .error{margin-top:10px}
+    @media(max-width:700px){
+        body{padding:0}.page-shell{min-height:100vh;border-radius:0;border-left:0;border-right:0}.content{width:calc(100% - 30px);padding-top:20px}.header{align-items:stretch;flex-direction:column;gap:13px}.top-actions{width:100%;gap:8px}.top-btn{flex:1;min-width:0;padding:0 12px}.heading h1{font-size:22px}.branch-card{min-height:64px}.branch-icon{width:42px;height:42px;flex-basis:42px}.brand img{width:118px}
+    }
+</style>
+</head>
+<body>
+<div class="page-shell">
+    <main class="content">
+        <div class="brand">
+            <img src="assets/images/miri-login-logo.png" alt="MIRI">
+        </div>
+
+        <div class="header">
+            <div class="heading">
+                <h1>Branch Management</h1>
+                <p>Manage your branches. Add new branches or edit existing branch details.</p>
+            </div>
+            <div class="top-actions">
+                <button id="viewAllBtn" class="top-btn view-all-btn" type="button" style="display:none" aria-hidden="true" title="View all salons and branches">
+                    <span class="view-all-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v7H4V5.5Z"/>
+                            <path d="M13 3h4.5A2.5 2.5 0 0 1 20 5.5V10h-7V3Z"/>
+                            <path d="M4 13h7v8H6.5A2.5 2.5 0 0 1 4 18.5V13Z"/>
+                            <path d="M13 13h7v5.5a2.5 2.5 0 0 1-2.5 2.5H13v-8Z"/>
+                        </svg>
+                    </span>
+                    <span class="view-all-label">View All</span>
+                    <span class="view-all-arrow" aria-hidden="true">→</span>
+                </button>
+                <button id="addBranchBtn" class="top-btn add-btn" type="button">＋&nbsp; Add Branch</button>
+            </div>
+        </div>
+
+        <div id="branches" class="branches" aria-live="polite">
+            <div id="loadingState" class="state">Loading branches...</div>
+        </div>
+        <div id="emptyState" class="state empty-state">No branches have been created for this account yet.</div>
+        <div id="errorMsg" class="error"></div>
+        <div id="successMsg" class="success"></div>
+    </main>
+
+    <footer>
+        <div>©2026 Miri. All Rights Reserved.</div>
+    </footer>
+</div>
+
+<div class="modal" id="addBranchModal" role="dialog" aria-modal="true" aria-labelledby="addBranchTitle">
+    <div class="modal-card">
+        <h2 id="addBranchTitle">Add New Branch</h2>
+        <p>Enter the branch name. It will be added to your currently selected salon.</p>
+        <input id="newBranchName" type="text" maxlength="100" placeholder="e.g. Main Branch" autocomplete="off">
+        <div class="modal-actions"><button id="cancelAddBranchBtn" class="cancel-btn" type="button">Cancel</button><button id="saveBranchBtn" class="add-submit-btn" type="button">Add Branch</button></div>
+        <div class="error" id="addBranchError"></div>
+    </div>
+</div>
+
+<div class="modal" id="editBranchModal" role="dialog" aria-modal="true" aria-labelledby="editBranchTitle">
+    <div class="modal-card">
+        <h2 id="editBranchTitle">Edit Branch</h2>
+        <p>Update the name of the selected branch.</p>
+        <input id="editBranchName" type="text" maxlength="100" placeholder="e.g. Main Branch" autocomplete="off">
+        <div class="modal-actions"><button id="cancelEditBranchBtn" class="cancel-btn" type="button">Cancel</button><button id="saveEditBranchBtn" class="add-submit-btn" type="button">Save Changes</button></div>
+        <div class="error" id="editBranchError"></div>
+    </div>
+</div>
+
+<script>
+const API = new URL("api/", window.location.href).href;
+function getCurrentRole(){
+    const stored=String(localStorage.getItem("role")||"").trim().toLowerCase();
+    if(stored) return stored;
+    const raw=localStorage.getItem("access_token")||"";
+    try{
+        const p=raw.split(".");
+        if(p.length===3){
+            const b64=p[1].replace(/-/g,"+").replace(/_/g,"/");
+            const payload=JSON.parse(atob(b64.padEnd(b64.length+(4-b64.length%4)%4,"=")));
+            return String(payload?.data?.role ?? payload?.role ?? "").trim().toLowerCase();
+        }
+    }catch(e){}
+    return "";
+}
+const currentRole = getCurrentRole();
+const isSuperAdmin = currentRole === "super_admin";
+const branchesEl = document.getElementById("branches");
+const emptyState = document.getElementById("emptyState");
+const loadingState = document.getElementById("loadingState");
+
+function authHeaders(json=false){
+    const headers = { Authorization: "Bearer " + (localStorage.getItem("access_token") || "") };
+    if(json) headers["Content-Type"] = "application/json";
+    return headers;
+}
+function showError(msg){const el=document.getElementById("errorMsg");el.textContent=msg;el.style.display="block";}
+function showSuccess(msg){const el=document.getElementById("successMsg");el.textContent=msg;el.style.display="block";setTimeout(()=>el.style.display="none",2500);}
+function escText(v){return String(v ?? "");}
+function formatCreatedDate(value){
+    if(!value) return "Created recently";
+    const d = new Date(String(value).replace(" ","T"));
+    if(Number.isNaN(d.getTime())) return "Created recently";
+    return "Created on " + d.toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"});
+}
+function branchIcon(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h5A1.5 1.5 0 0 1 13 5.5V21M13 9.5A1.5 1.5 0 0 1 14.5 8h3A1.5 1.5 0 0 1 19 9.5V21M3 21h18M8 8h1M8 12h1M8 16h1M16 12h1M16 16h1"/></svg>`}
+function pencilIcon(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>`}
+function trashIcon(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M7 7l1 13h8l1-13"/><path d="M10 11v5M14 11v5"/></svg>`}
+
+let branchList=[];
+let selectedBranchId="";
+
+function renderBranches(){
+    branchesEl.innerHTML="";
+    if(!branchList.length){
+        emptyState.style.display="block";
+        return;
+    }
+    emptyState.style.display="none";
+    branchList.forEach(branch=>{
+        const id=String(branch.real_id ?? branch.id ?? "");
+        const card=document.createElement("button");
+        card.className="branch-card";card.dataset.branchId=id;card.setAttribute("role","button");card.setAttribute("tabindex","0");
+        card.innerHTML=`<span class="branch-icon">${branchIcon()}</span><span class="branch-info"><span class="branch-name"></span><span class="branch-date"></span><span class="branch-salon"></span></span><span class="branch-edit-action" role="button" tabindex="0" aria-label="Edit branch" title="Edit branch">${pencilIcon()}</span><span class="branch-delete-action" role="button" tabindex="0" aria-label="Delete branch" title="Delete branch">${trashIcon()}</span>`;
+        card.querySelector(".branch-name").textContent=escText(branch.name || "Unnamed Branch");
+        card.querySelector(".branch-date").textContent=formatCreatedDate(branch.created_at);
+        card.querySelector(".branch-salon").textContent=branch.salon_name ? "Salon: " + escText(branch.salon_name) : "";
+        const editAction=card.querySelector(".branch-edit-action");
+        const deleteAction=card.querySelector(".branch-delete-action");
+        card.addEventListener("click",()=>selectBranch(id));
+        card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectBranch(id)}});
+        editAction.addEventListener("click",e=>{e.stopPropagation();selectedBranchId=id;openEditBranchModal()});
+        editAction.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectedBranchId=id;openEditBranchModal()}});
+        deleteAction.addEventListener("click",e=>{e.stopPropagation();deleteBranch(id)});
+        deleteAction.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();deleteBranch(id)}});
+        branchesEl.appendChild(card);
+    });
+}
+
+async function loadBranches(){
+    document.getElementById("errorMsg").style.display="none";
+    loadingState.style.display="block";
+    branchesEl.innerHTML="";branchesEl.appendChild(loadingState);
+    try{
+        const res=await fetch(API+"get_branches.php",{headers:authHeaders()});
+        const data=await res.json();
+        if(!res.ok || !data.status) throw new Error(data.message || "Could not load branches");
+        branchList=Array.isArray(data.data)?data.data:[];
+        renderBranches();
+    }catch(err){
+        branchList=[];branchesEl.innerHTML="";emptyState.style.display="none";
+        showError(err.message || "Could not load branches. Please try logging in again.");
+    }
+}
+
+async function selectBranch(branchId){
+    if(!branchId) return;
+    selectedBranchId=String(branchId);
+    const cards=[...document.querySelectorAll(".branch-card")];
+    cards.forEach(c=>c.disabled=true);
+    const active=cards.find(c=>c.dataset.branchId===selectedBranchId);
+    if(active) active.setAttribute("aria-busy","true");
+    try{
+        const res=await fetch(API+"select_branch.php",{method:"POST",headers:authHeaders(true),body:JSON.stringify({branch_id:selectedBranchId})});
+        const data=await res.json();
+        if(!res.ok || !data.status) throw new Error(data.message || "Could not select that branch.");
+        localStorage.setItem("access_token",data.token);
+        if(data.access_token_expiry) localStorage.setItem("access_token_expiry",data.access_token_expiry);
+        localStorage.setItem("branch_id",data.branch_id);
+        localStorage.setItem("selected_branch",data.branch_id);
+        localStorage.setItem("branch_scope", "branch");
+        // Replace the stale pre-login salon context (for example salon 1)
+        // with the salon that owns the branch the super_admin selected.
+        if(data.salon_id){
+            localStorage.setItem("salon_id",data.salon_id);
+            localStorage.setItem("selected_salon",data.salon_id);
+        } else {
+            localStorage.removeItem("salon_id");
+            localStorage.removeItem("selected_salon");
+        }
+        if(data.branch_name) localStorage.setItem("selected_branch_name",data.branch_name);
+        // A selected branch must open the branch-scoped dashboard (never global).
+        window.location.href="html/index.html";
+    }catch(err){
+        cards.forEach(c=>c.disabled=false);
+        if(active) active.removeAttribute("aria-busy");
+        showError(err.message || "Could not select that branch. Please try again.");
+    }
+}
+
+function getBranchById(id){return branchList.find(b=>String(b.real_id ?? b.id)===String(id));}
+function openAddBranchModal(){document.getElementById("addBranchError").style.display="none";document.getElementById("newBranchName").value="";document.getElementById("addBranchModal").style.display="flex";setTimeout(()=>document.getElementById("newBranchName").focus(),40)}
+function closeAddBranchModal(){document.getElementById("addBranchModal").style.display="none"}
+function openEditBranchModal(){const b=getBranchById(selectedBranchId);if(!b){showError("Please choose a branch first.");return}document.getElementById("editBranchError").style.display="none";document.getElementById("editBranchName").value=b.name||"";document.getElementById("editBranchModal").style.display="flex";setTimeout(()=>document.getElementById("editBranchName").focus(),40)}
+function closeEditBranchModal(){document.getElementById("editBranchModal").style.display="none"}
+
+async function deleteBranch(branchId){
+    const branch=getBranchById(branchId);
+    if(!branch) return;
+    const branchName=String(branch.name || "this branch");
+    const confirmed=window.confirm(`Delete "${branchName}"?\n\nThis will permanently delete this branch and its branch-related data from the database. This action cannot be undone.`);
+    if(!confirmed) return;
+
+    const card=document.querySelector(`.branch-card[data-branch-id="${CSS.escape(String(branchId))}"]`);
+    const deleteAction=card?.querySelector(".branch-delete-action");
+    const editAction=card?.querySelector(".branch-edit-action");
+    if(card) card.disabled=true;
+    if(deleteAction){deleteAction.disabled=true;deleteAction.setAttribute("aria-busy","true");}
+    if(editAction) editAction.disabled=true;
+
+    try{
+        const res=await fetch(API+"delete_branch.php",{method:"POST",headers:authHeaders(true),body:JSON.stringify({branch_id:branchId})});
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok || !data.status) throw new Error(data.message || "Could not delete branch.");
+        if(String(selectedBranchId)===String(branchId)) selectedBranchId="";
+        await loadBranches();
+        showSuccess(data.message || "Branch deleted successfully.");
+    }catch(err){
+        if(card) card.disabled=false;
+        if(deleteAction){deleteAction.disabled=false;deleteAction.removeAttribute("aria-busy");}
+        if(editAction) editAction.disabled=false;
+        showError(err.message || "Could not delete branch. Please try again.");
+    }
+}
+
+async function addBranch(){
+    const input=document.getElementById("newBranchName"),error=document.getElementById("addBranchError"),btn=document.getElementById("saveBranchBtn"),name=input.value.trim();
+    error.style.display="none";
+    if(name.length<2){error.textContent="Branch name must contain at least 2 characters.";error.style.display="block";input.focus();return}
+    btn.disabled=true;btn.textContent="Adding...";
+    try{
+        const res=await fetch(API+"add_branch.php",{method:"POST",headers:authHeaders(true),body:JSON.stringify({name})});const data=await res.json();
+        if(!res.ok||!data.status) throw new Error(data.message||"Could not add branch.");
+        closeAddBranchModal();showSuccess("Branch added successfully.");await loadBranches();
+        if(data.data?.id){selectedBranchId=String(data.data.id)}
+    }catch(err){error.textContent=err.message||"Could not add branch.";error.style.display="block"}
+    finally{btn.disabled=false;btn.textContent="Add Branch"}
+}
+
+async function editBranch(){
+    const input=document.getElementById("editBranchName"),error=document.getElementById("editBranchError"),btn=document.getElementById("saveEditBranchBtn"),name=input.value.trim();
+    error.style.display="none";
+    if(!selectedBranchId){error.textContent="Please choose a branch first.";error.style.display="block";return}
+    if(name.length<2){error.textContent="Branch name must contain at least 2 characters.";error.style.display="block";input.focus();return}
+    btn.disabled=true;btn.textContent="Saving...";
+    try{
+        const res=await fetch(API+"update_branch.php",{method:"POST",headers:authHeaders(true),body:JSON.stringify({branch_id:selectedBranchId,name})});const data=await res.json();
+        if(!res.ok||!data.status) throw new Error(data.message||"Could not update branch.");
+        closeEditBranchModal();showSuccess("Branch updated successfully.");await loadBranches();
+    }catch(err){error.textContent=err.message||"Could not update branch.";error.style.display="block"}
+    finally{btn.disabled=false;btn.textContent="Save Changes"}
+}
+
+document.getElementById("addBranchBtn").addEventListener("click",openAddBranchModal);
+document.getElementById("cancelAddBranchBtn").addEventListener("click",closeAddBranchModal);
+document.getElementById("cancelEditBranchBtn").addEventListener("click",closeEditBranchModal);
+document.getElementById("saveBranchBtn").addEventListener("click",addBranch);
+document.getElementById("saveEditBranchBtn").addEventListener("click",editBranch);
+document.getElementById("newBranchName").addEventListener("keydown",e=>{if(e.key==="Enter")addBranch();if(e.key==="Escape")closeAddBranchModal()});
+document.getElementById("editBranchName").addEventListener("keydown",e=>{if(e.key==="Enter")editBranch();if(e.key==="Escape")closeEditBranchModal()});
+["addBranchModal","editBranchModal"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.style.display="none"}));
+
+(function(){
+    const role=(localStorage.getItem("role")||"").toLowerCase().trim();
+    if(role==="staff"){window.location.replace("html/index.html");return;}
+    if(role && role!=="admin" && role!=="super_admin"){
+        document.getElementById("addBranchBtn").style.display="none";
+    }
+    loadBranches();
+})();
+
+
+(function(){
+    // View All is a Super Admin-only action. Keep it hidden by default so it
+    // never flashes for other roles while the page is loading. Role detection
+    // supports both localStorage and the access-token payload.
+    const viewAllBtn = document.getElementById("viewAllBtn");
+    if (!viewAllBtn) return;
+
+    if (isSuperAdmin) {
+        viewAllBtn.style.display = "inline-flex";
+        viewAllBtn.setAttribute("aria-hidden", "false");
+        viewAllBtn.addEventListener("click", function () {
+            // Re-check the role at click time as an extra guard.
+            if (getCurrentRole() !== "super_admin") return;
+            // View All is the ONLY path back to the global Super Admin dashboard.
+            // Clear the branch-scoped JWT first so a later token refresh cannot
+            // silently restore the previously selected branch.
+            (async function () {
+                try {
+                    const res = await fetch(API + "clear_branch_context.php", {
+                        method: "POST",
+                        headers: authHeaders(true),
+                        body: JSON.stringify({})
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.status || !data.token) {
+                        throw new Error(data.message || "Could not switch to global view.");
+                    }
+                    localStorage.setItem("access_token", data.token);
+                    if (data.access_token_expiry) localStorage.setItem("access_token_expiry", data.access_token_expiry);
+                    localStorage.removeItem("branch_id");
+                    localStorage.removeItem("selected_branch");
+                    localStorage.removeItem("selected_branch_name");
+                    localStorage.removeItem("branch_scope");
+                    localStorage.removeItem("salon_id");
+                    localStorage.removeItem("selected_salon");
+                    window.location.href = "./html/index.html?global=1";
+                } catch (err) {
+                    showError(err.message || "Could not switch to global view. Please try again.");
+                }
+            })();
+        });
+    } else {
+        viewAllBtn.style.display = "none";
+        viewAllBtn.setAttribute("aria-hidden", "true");
+    }
+})();
+</script>
+</body>
+</html>

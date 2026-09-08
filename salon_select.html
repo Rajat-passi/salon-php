@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Select Salon</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:30px;
+}
+
+
+select,button{
+
+padding:10px;
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>Super Admin - Select Salon</h1>
+
+
+<select id="salonSelect">
+
+<option value="">
+Choose Salon
+</option>
+
+<option value="1">
+Salon 1
+</option>
+
+<option value="2">
+Salon 2
+</option>
+
+
+<option value="3">
+Salon 3
+</option>
+
+
+</select>
+
+
+<br><br>
+
+
+<button onclick="selectSalon()">
+Open Salon
+</button>
+
+
+
+<script>
+
+
+let API="http://localhost/staff-api/api/";
+
+
+async function selectSalon(){
+
+
+let salon_id =
+document.getElementById("salonSelect").value;
+
+
+
+if(!salon_id){
+
+alert("Select Salon");
+
+return;
+
+}
+
+
+
+let response = await fetch(
+API+"select_salon.php",
+{
+
+
+method:"POST",
+
+
+headers:{
+
+"Content-Type":"application/json",
+
+"Authorization":
+"Bearer "+localStorage.getItem("token")
+
+},
+
+
+body:JSON.stringify({
+
+salon_id:salon_id
+
+})
+
+
+});
+
+
+
+let data = await response.json();
+
+
+
+if(data.status){
+
+
+localStorage.setItem(
+"token",
+data.token
+);
+
+
+localStorage.setItem(
+"selected_salon",
+salon_id
+);
+
+
+
+window.location.href=
+"test.html";
+
+
+}
+
+else{
+
+
+alert(data.message);
+
+
+}
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

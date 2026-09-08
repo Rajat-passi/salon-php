@@ -1,0 +1,36 @@
+STAFF SALARY / PAYROLL MODULE
+
+1. Upload the complete project to InfinityFree.
+2. Open phpMyAdmin for the same database.
+3. Import database_migration_staff_salary.sql.
+   (The API also auto-creates the table if the migration was not imported.)
+4. Login as an admin/super_admin, select the correct salon/branch, then open:
+   html/crm/employee-salary-list
+
+Salary calculation:
+- Basic salary = fixed monthly salary.
+- Paid leave = no deduction.
+- Unpaid leave = basic salary / working days per day, deducted for each day.
+- Half day = 0.5 day's basic salary deducted per half-day.
+- Absent = one day's basic salary deducted per absent day.
+- HRA, transport, other allowance, bonus and overtime are added to gross salary.
+- Overtime = overtime hours x overtime rate.
+- PF, ESI, TDS, advance and other deductions are subtracted.
+- Net salary = gross salary - all deductions.
+- A salary record is unique per staff member per month; saving the same month updates that month's record instead of creating a duplicate.
+- Marking a record Paid stores payment date and payment method.
+
+STAFF COMMISSION MODULE
+
+1. Import database_migration_staff_commission.sql into the same database. The application also attempts to self-create the required columns/tables on first use.
+2. Staff -> Add staff now includes Commission (%), from 0 to 100.
+3. Staff -> Edit also allows the commission percentage to be changed.
+4. Retail Product Sale now has a Sold By staff selector on every product line. The selected staff's commission rate is snapshotted on the sale.
+5. Create Job / Job Cart service lines already support staff assignment. The staff commission rate is snapshotted on the service line and becomes a commission record when the invoice is generated.
+6. Commission is calculated on the product/service line amount. Retail sale discounts are allocated proportionally across product lines before product commission is calculated. GST is not included in the commission base.
+7. Payroll -> Staff Commission shows Product and Service commission entries with month/staff/source/status filters and allows pending entries to be marked paid.
+8. Payroll -> Staff Salary automatically pulls the selected staff's commission for the selected month and adds Commission Earnings to Gross Salary. The server recalculates this value; it is not trusted from the browser.
+9. When a salary is marked Paid, pending commission entries for that staff and salary month are marked Paid and linked to the salary record.
+10. Historical commission rates are stored as snapshots, so changing a staff member from 10% to 15% does not change old sales.
+
+Example: Product sale net line amount ₹1,000 and staff commission 10% = ₹100 commission.

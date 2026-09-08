@@ -1,0 +1,23 @@
+MEMBERSHIP PREPAID WALLET UPDATE
+================================
+
+This version changes customer membership usage from a discount model to a prepaid-wallet/payment model for JOB CART invoices.
+
+Flow:
+1. A membership plan has an Amount, for example Rs. 1,000.
+2. When that membership is assigned to a customer, the customer's membership balance starts at Rs. 1,000.
+3. Create Job shows the membership balance and the estimated amount that can be paid from membership.
+4. The job/cart price and GST remain unchanged. Membership is NOT used as a percentage discount.
+5. When the completed job's invoice is generated, the full GST-inclusive invoice amount is deducted from the customer's membership balance.
+6. If the membership balance is lower than the invoice total, the available membership balance is used and the remaining amount stays as Balance Due.
+7. The invoice shows:
+   - Paid from Membership
+   - Membership Balance After Payment
+   - A clear note that the amount was deducted from the customer's membership balance.
+8. Each membership debit is stored in membership_transactions for audit/history.
+9. If an eligible unpaid invoice is cancelled, the membership amount used for that invoice is refunded to the membership balance.
+10. Package services and normal services are both eligible for membership payment. Package price/GST remain fixed as previously implemented.
+
+The ZIP self-heals the new database columns/tables on InfinityFree/shared hosting. A manual SQL file is also included.
+
+Important: membership is charged at invoice generation, not merely when the draft job cart is opened/created. This avoids charging a customer before the final job amount is known and prevents duplicate deductions.
